@@ -51,8 +51,8 @@ says who owns what.
 - [design/framework-gap-analysis.md](./design/framework-gap-analysis.md) — Neo measured against the
   OODA / PDCA / Double-Diamond baseline: where it holds, where it's ahead, and the G1–G5 gaps.
 - [design/comparative-analysis.md](./design/comparative-analysis.md) — Neo compared with
-  Superpowers, agent-skills, and Matt Pocock's skills: where Neo is distinctive, the C1–C10 gaps,
-  and what to borrow.
+  Superpowers, agent-skills, Matt Pocock's skills, spec-kit, and hve-core: where Neo is
+  distinctive, the C1–C15 gaps, and what to borrow.
 
 ## Who owns what
 
@@ -62,7 +62,7 @@ says who owns what.
 | What Neo is, the loops, the core rule | [../concepts/architecture.md](../concepts/architecture.md) |
 | Loop boundaries, integration modes, KPI settlement | [../concepts/process-flow.md](../concepts/process-flow.md) |
 | Framework gap analysis (OODA–PDCA baseline, G1–G5) | [design/framework-gap-analysis.md](./design/framework-gap-analysis.md) |
-| Peer comparison (Superpowers, agent-skills, Pocock; C1–C10) | [design/comparative-analysis.md](./design/comparative-analysis.md) |
+| Peer comparison (Superpowers, agent-skills, Pocock, spec-kit, hve-core; C1–C15) | [design/comparative-analysis.md](./design/comparative-analysis.md) |
 | Plugin folder shape, manifest fields, `neo-` naming | [reference/plugin-contract.md](./reference/plugin-contract.md) |
 | Core/stack split, tiers, loop plugins, stack-skill discovery | [reference/stack-plugin-contract.md](./reference/stack-plugin-contract.md) |
 | The Task handoff artifact | [reference/task-handoff-schema.md](./reference/task-handoff-schema.md) |
