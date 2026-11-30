@@ -22,7 +22,7 @@ person, "Neo Business Engineer" is always software.
 
 ### Agent roles
 
-**Neo Business Engineer** `[live]` — The *agent* (`neo.business-engineer`, `neo-core`) that supports the human Business Engineer in this task. It may be handed a PRD, a subset of a PRD, or a raw feature to elaborate, and runs the **Specification loop** on the Business Engineer's behalf: segments the PRD, sequences the **Feature Agent** and **Task Planner** for each segment, files the approved tasks as their carrier issues, and spawns one session per task running the **Neo Technical Engineer**. It is **not** the Business Engineer — it holds the gates open, it does not pass through them. Feature sign-off and task-set approval remain the human's, always. Canonical `name:` is **Neo Business Engineer**.
+**Neo Business Engineer** `[live]` — The *agent* (`neo.business-engineer`, `neo-core`) that supports the human Business Engineer in this task. It may be handed a PRD, a subset of a PRD, or a raw feature to elaborate, and runs the **Specification loop** on the Business Engineer's behalf: segments the PRD (first checking that the **Domain Model** covers the segment's terms, and refusing to proceed otherwise — the human still owns the gate), sequences the **Feature Agent** and **Task Planner** for each segment, files the approved tasks as their carrier issues, and spawns one session per task running the **Neo Technical Engineer**. It is **not** the Business Engineer — it holds the gates open, it does not pass through them. Feature sign-off and task-set approval remain the human's, always. Canonical `name:` is **Neo Business Engineer**.
 
 **Neo Product Engineer** `[live]` — The agent (`neo.product.engineer`, `neo-product`) that supports the human Product Engineer by running the **Product loop**: fans out **Product Researchers**, sequences the three lenses (**Product Coach**, **Design Thinking Facilitator**, **Systems Thinking Facilitator**), and drives the result to a **PRD**. It orchestrates rather than authors — the analysis belongs to the lenses, the PRD drafting to the Product Coach. Canonical `name:` is **Neo Product Engineer**.
 
@@ -66,7 +66,7 @@ person, "Neo Business Engineer" is always software.
 
 ## Loops & spaces (Diagram 2)
 
-**Product loop** `[live]` — The loop *upstream* of the Specification loop, shipped by the `neo-product` plugin: research fan-out → viability/desirability/feasibility lenses → synthesis → **PRD**. It answers "what should exist, and why" and is the origin of the PRD that Neo previously assumed into being. Human-gated at two points: the decision to proceed past synthesis, and the Business Engineer's acceptance of the PRD at [Boundary 0](./concepts/process-flow.md#boundary-0--product--specification). It does **not** absorb or replace `feature-agent`/`task-planner`.
+**Product loop** `[live]` — The loop *upstream* of the Specification loop, shipped by the `neo-product` plugin: research fan-out → viability/desirability/feasibility lenses → synthesis → **PRD** and **Domain Model** (the Product Engineer authors or extends the model alongside the PRD). It answers "what should exist, and why" and is the origin of the PRD that Neo previously assumed into being. Human-gated at two points: the decision to proceed past synthesis, and the Business Engineer's acceptance of the PRD and **Domain Model** at [Boundary 0](./concepts/process-flow.md#boundary-0--product--specification). It does **not** absorb or replace `feature-agent`/`task-planner`.
 
 **Specification loop** `[live]` — PRD→Feature and Feature→Task; problem space into solution space. Human-gated: *Start Human, Finish Human; Critical Thinking required.*
 
@@ -83,6 +83,10 @@ person, "Neo Business Engineer" is always software.
 **Task Planner** `[live]` — The agent (`task-planner`) that runs interactive Feature→Task decomposition with the Business Engineer. Named for what it produces (tasks), matching **Implementation Planner**.
 
 **Feature Skill / Feature Agent** `[live]` — The level above `neo-task-authoring` / `task-planner`: PRD-segment → Feature. The `neo-feature-authoring` skill defines what a clean feature is; the `feature-agent` runs the interactive drafting with the Business Engineer.
+
+**Domain Model** `[live]` — The per-project model of entities, attributes, relationships, invariants, and ubiquitous-language terms with their aliases. Lives at `docs/design/domain/`; there is one per project, extended by each **PRD**. Authored by the **Product Engineer**. Required at [Boundary 0](./concepts/process-flow.md#boundary-0--product--specification), where a PRD segment's terms must be covered by an exact term or a listed alias. Format owned by the `neo-domain-model` skill.
+
+**Ontology** `[live]` — An optional formal layer over the **Domain Model**: classes, properties, constraints, and mappings to external vocabularies. Markdown tables by default, with JSON-LD or Turtle as alternatives. Its absence never blocks. Format owned by the `neo-domain-model` skill.
 
 ---
 
