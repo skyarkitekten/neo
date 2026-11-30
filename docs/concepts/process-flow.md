@@ -16,7 +16,7 @@ and Verification loops remain `[target]` and are not specced here.
 
 | # | Boundary | Artifact that crosses | Gate | Gate owner | Status |
 | --- | --- | --- | --- | --- | --- |
-| — | **Product → Specification** | A **PRD** | PRD is segmentable — each segment carries its own business justification | BE (human), on a `neo-product` PRD | `[live]` |
+| — | **Product → Specification** | A **PRD** + domain model | PRD is segmentable — each segment carries its own business justification; domain model covers its terms | BE (human), on a `neo-product` PRD | `[live]` |
 | **1** | **Specification → Coding** | One **Task** | Task-authoring conformance + BE-approved task set | BE (human) | `[live]` |
 | **2** | **Coding → Verification** | One draft **PR** | **Validation** green + code review approved | Machine, then human | `[target]` |
 | **3** | **Verification → Deployment** | One verified **Feature** | **Verification** steps pass | BE (human judgment) | `[target]` |
@@ -36,8 +36,8 @@ fan in to one verifiable feature. How that assembly happens is the
 PRD simply existed. The **Product loop** (`neo-product`) is what produces it.
 
 **What crosses.** One **PRD**, authored by the **Product Engineer** in `docs/design/requirements/`
-after research fan-out, the three lenses (viability, desirability, feasibility), and a human
-decision to proceed. Format is owned by the `neo-product-requirements` skill.
+after research fan-out, the three lenses (viability, desirability, feasibility), and a human decision to proceed. Format is owned by the `neo-product-requirements` skill. Alongside it crosses the project **domain model** at `docs/design/domain/` — required, one per project, extended by each PRD, maintained by the **Product Engineer**, format owned by the `neo-domain-model` skill.
+The **ontology** is optional.
 
 **Entry gate.** The PRD must be **segmentable**: a reader can carve it into independent chunks,
 each carrying its own business justification. That is the contract — the Specification loop
@@ -45,11 +45,20 @@ consumes *segments*, not whole documents, so a PRD that cannot be segmented cann
 Supporting criteria: measurable success criteria, explicit non-goals, prioritized requirements
 (P0/P1/P2), and honestly-stated open assumptions.
 
+**Domain-model gate.** The project domain model must exist at `docs/design/domain/` and cover
+every domain term the PRD segment uses. Only exact terms or listed aliases count as covered;
+near-misses go to the BE to decide. The ontology is optional, and its absence never blocks. The
+gate applies to new segmentations only, including a single segment handed directly to the BE
+agent; in-flight work is not re-gated (a PRD already segmented, or features or tasks already
+drafted, before the model existed). `neo.business-engineer` enforces it in prose — no script, no
+hook — and refuses to proceed while it fails. See the `neo-domain-model` skill for the format and
+the coverage rule.
+
 **Gate owner.** The **BE** (human). The Product loop hands the PRD over and stops; it never
-invokes `feature-agent` or `task-planner` itself.
+invokes `feature-agent` or `task-planner` itself. The Neo Business Engineer agent refuses to proceed while the domain-model gate fails, and the human still owns the gate.
 
 **On failure.** Back into the Product loop — usually to the lens that produced the weak section,
-or to a fresh research fan-out when the gap is factual rather than analytical.
+or to a fresh research fan-out when the gap is factual rather than analytical. A missing model or an uncovered term goes back to the **Product loop** (Product Engineer) to author or extend the model.
 
 **Note.** This boundary is numbered 0 because the loops it joins were specced in the other
 order; the chain reads Product → Specification → Coding → Verification.
