@@ -15,17 +15,17 @@ holds manifests, docs, and dev-time-only tooling.
 - `AGENTS.md` — project context agents read (layout, checks, guardrails).
 - `plugins/neo-core/` — the baseline plugin. Agents (`business-engineer` and `technical-engineer`
   orchestrators, plus `researcher`, `implementation-planner`, `code-writer`, `code-reviewer`,
-  `feature-agent`, `task-planner`), the two authoring skills and `neo-evidence-standard`, the
+  `feature-agent`, `task-planner`), the two authoring skills, `neo-evidence-standard`, `neo-verification-template`, and `neo-domain-model`, the
   observability hooks + logger, and `analyze_agent_logs.py`.
 - `plugins/neo-product/` — the optional Product loop. Agents (`product.engineer` orchestrator, plus
   `product.researcher`, `product.coach`, `design.thinking`, `systems.thinking`), the three product
-  skills, its own copy of `neo-evidence-standard`, and its own copy of the hooks + logger.
+  skills, its own copies of `neo-evidence-standard` and `neo-domain-model`, and its own copy of the hooks + logger.
 - `.github/agents/` (repo root) — `master-control`, the **dev-time** agent that authors this
   harness config. Never shipped.
 - `.github/plugin/marketplace.json` — the marketplace manifest (stays at root, lists each plugin
   under `plugins/`).
 - `scripts/validate-plugins.py` — CI check that every plugin's Copilot manifest, hooks, and
-  `agents:` allowlists are valid.
+  `agents:` allowlists are valid, and that skills shared across plugins are byte-identical.
 - `docs/` — the design record and manual. Two doors: user docs at the top level
   (`getting-started.md`, `guides/`), contributor docs under `docs/contributing/`. See
   `docs/README.md`. Not shipped.

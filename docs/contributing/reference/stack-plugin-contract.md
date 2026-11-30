@@ -104,8 +104,10 @@ same route that repo gets its `AGENTS.md`.
 | `feature-agent` | `neo-core` | |
 | `task-planner` | `neo-core` | |
 | `neo-evidence-standard` skill | `neo-core` | Duplicated into `neo-product` — a plugin cannot reference files outside its own directory |
+| `neo-domain-model` skill | `neo-core` | Duplicated into `neo-product` — a plugin cannot reference files outside its own directory |
 | `neo-feature-authoring` skill | `neo-core` | |
 | `neo-task-authoring` skill | `neo-core` | |
+| `neo-verification-template` skill | `neo-core` | |
 | `product.engineer` (orchestrator) | `neo-product` | Entry point for the Product loop |
 | `product.researcher` | `neo-product` | Fanned out in parallel by the orchestrator |
 | `product.coach` | `neo-product` | Viability lens |
@@ -114,6 +116,7 @@ same route that repo gets its `AGENTS.md`.
 | `neo-product-requirements` skill | `neo-product` | Owns the PRD artifact and template |
 | `neo-design-thinking` skill | `neo-product` | |
 | `neo-systems-thinking` skill | `neo-product` | |
+| `neo-domain-model` skill | `neo-product` | Copy of `neo-core`'s; keep the two in step |
 | `neo-evidence-standard` skill | `neo-product` | Copy of `neo-core`'s; keep the two in step |
 | Lifecycle hooks + `log-event.{sh,ps1}` | `neo-core`, `neo-product` | Duplicated, not shared — a plugin cannot reference files outside its own directory |
 | `enforce-guardrails.{sh,ps1}` | `neo-core`, `neo-product` | Opt-in `preToolUse` guardrail scripts, shipped unregistered; duplicated like the logger |
