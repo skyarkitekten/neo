@@ -42,6 +42,9 @@ This script makes the remaining invariants executable:
     `agent` resolve; `search`, `web`, `todo`, and `github/*` grant nothing at all.
     An unrecognized tool name is not an error, it is a silent capability loss —
     which is exactly how Neo shipped researchers that could not grep or fetch;
+  * a skill directory name shipped by more than one plugin (`plugins/*/skills/<name>/`)
+    has byte-identical copies everywhere — plugins install independently, so each must
+    carry its own copy, and a drifted copy means the plugins disagree on the contract;
   * no agent uses the `user-invokable:` spelling (VS Code honors only
     `user-invocable:`, so Neo standardizes on the `c` form).
 
@@ -729,6 +732,53 @@ def check_marketplace(path: Path) -> None:
                 )
 
 
+def _skill_files(skill_dir: Path) -> set[str]:
+    """Relative POSIX paths of every file under a skill directory, ignoring `.DS_Store`."""
+    return {
+        f.relative_to(skill_dir).as_posix()
+        for f in skill_dir.rglob("*")
+        if f.is_file() and f.name != ".DS_Store"
+    }
+
+
+def check_skill_parity() -> None:
+    """Skills duplicated across plugins must be byte-identical copies."""
+    copies: dict[str, list[Path]] = {}
+    for plugin in sorted(p for p in PLUGINS_DIR.iterdir() if p.is_dir()):
+        skills = plugin / "skills"
+        if not skills.is_dir():
+            continue
+        for skill in sorted(s for s in skills.iterdir() if s.is_dir()):
+            copies.setdefault(skill.name, []).append(skill)
+
+    for name, dirs in sorted(copies.items()):
+        if len(dirs) < 2:
+            continue
+        first = dirs[0]
+        first_label = first.parent.parent.relative_to(REPO_ROOT).as_posix()
+        first_files = _skill_files(first)
+        for other in dirs[1:]:
+            other_label = other.parent.parent.relative_to(REPO_ROOT).as_posix()
+            other_files = _skill_files(other)
+            for rel in sorted(first_files - other_files):
+                errors.append(
+                    f"[skills] {name}: {rel} present in {first_label} but missing from "
+                    f"{other_label}. Duplicated skill copies must be kept byte-identical"
+                )
+            for rel in sorted(other_files - first_files):
+                errors.append(
+                    f"[skills] {name}: {rel} present in {other_label} but missing from "
+                    f"{first_label}. Duplicated skill copies must be kept byte-identical"
+                )
+            for rel in sorted(first_files & other_files):
+                if (first / rel).read_bytes() != (other / rel).read_bytes():
+                    errors.append(
+                        f"[skills] {name} differs between {first_label} and "
+                        f"{other_label}: {rel}. Duplicated skill copies must be kept "
+                        f"byte-identical"
+                    )
+
+
 def main() -> int:
     if not PLUGINS_DIR.is_dir():
         print("no plugins/ directory found", file=sys.stderr)
@@ -741,6 +791,8 @@ def main() -> int:
 
     for plugin in plugins:
         check_plugin(plugin)
+
+    check_skill_parity()
 
     # Root Copilot marketplace manifest must also parse.
     marketplace = REPO_ROOT / ".github" / "plugin" / "marketplace.json"

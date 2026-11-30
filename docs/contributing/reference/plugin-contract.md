@@ -34,7 +34,7 @@ neo/
 │   ├── neo-core/                     # a shipped plugin (see §1 for its shape)
 │   └── neo-product/                  # a shipped plugin — the Product loop
 ├── scripts/
-│   └── validate-plugins.py           # CI: asserts each plugin's Copilot manifests + allowlists are valid
+│   └── validate-plugins.py           # CI: asserts each plugin's Copilot manifests + allowlists are valid, shared skills match
 └── docs/                             # this spec, glossary, architecture, etc. — not shipped
 ```
 
@@ -288,9 +288,10 @@ the `agent_type` ID it passes, not only the display name. See
 Neo-authored skills carry the `neo-` prefix. A skill **vendored** from an upstream source keeps
 its upstream name unchanged (no `neo-` prefix), since its identity is owned elsewhere. Neither
 shipped plugin vendors a skill today; every current skill is Neo-authored. `neo-core` ships
-`neo-evidence-standard`, `neo-feature-authoring`, and `neo-task-authoring`; `neo-product` ships
-`neo-design-thinking`, `neo-evidence-standard`, `neo-product-requirements`, and
-`neo-systems-thinking`. `neo-evidence-standard` is duplicated into both plugins, because
-plugins can't share files (see [§1](#1-plugin-folder-shape), "No cross-plugin file
-references"). The per-plugin inventory lives in
+`neo-domain-model`, `neo-evidence-standard`, `neo-feature-authoring`, `neo-task-authoring`, and
+`neo-verification-template`; `neo-product` ships
+`neo-design-thinking`, `neo-domain-model`, `neo-evidence-standard`, `neo-product-requirements`, and
+`neo-systems-thinking`. `neo-domain-model` and `neo-evidence-standard` are duplicated into both
+plugins, because plugins can't share files (see [§1](#1-plugin-folder-shape), "No cross-plugin file
+references"); `scripts/validate-plugins.py` fails if the copies are not byte-identical. The per-plugin inventory lives in
 [`stack-plugin-contract.md` § What ships](./stack-plugin-contract.md#what-ships).

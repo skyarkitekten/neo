@@ -19,8 +19,10 @@ agents for GitHub Copilot CLI that drives a spec from concept to a draft PR.
     feature spec and taskset.
 - **Skills** (`skills/`):
   - `neo-evidence-standard` — the retrieval-or-silence rule and the `FACT`/`INFERENCE`/`RECALL` labels.
+  - `neo-domain-model` — the per-project domain model format at `docs/design/domain/` (entities, attributes, relationships, invariants, ubiquitous-language terms with aliases) and the optional ontology format. A copy lives in `neo-product` — keep the two in step.
   - `neo-feature-authoring` — authoring guidance for feature specs.
   - `neo-task-authoring` — authoring guidance for tasksets.
+  - `neo-verification-template` — verification plans: executable acceptance checks, layered evidence, a case matrix, and a tester record.
 - **Hooks** (`hooks/hooks.json`, v1 schema, `${PLUGIN_ROOT}`):
   - fail-open **observability** logging via `hooks/scripts/log-event.{sh,ps1}` — the only
     thing the manifest registers.

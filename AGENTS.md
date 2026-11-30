@@ -36,7 +36,7 @@ plugins/neo-product/                 The Product loop — same shape, grouped by
   hooks/scripts/log-event.sh         its own copy — plugins can't share files
 .github/plugin/marketplace.json      Copilot marketplace (root, lists plugins[])
 .github/agents/neo.master-control.agent.md   DEV-TIME agent (Copilot), never shipped
-scripts/validate-plugins.py          CI plugin check (manifests + hooks + agents: allowlists)
+scripts/validate-plugins.py          CI plugin check (manifests + hooks + agents: allowlists + skill parity)
 scripts/linting/schemas/hook-manifest.schema.json   Hook-manifest JSON Schema (draft-07)
 docs/                                Grouped by genre — see docs/README.md for the map
 ```
@@ -81,7 +81,8 @@ This repo has nothing to compile, lint, or unit-test in the app sense. Do **not*
   `hooks.json` against the hook-manifest contract (`scripts/linting/schemas/hook-manifest.schema.json`
   — including the rule that a `powershell` command must use `$env:PLUGIN_ROOT`, not the
   bare `${PLUGIN_ROOT}`), rejects non-canonical hook event names, and fails on any `agents:`
-  allowlist entry that doesn't resolve to a real agent `name:`. CI runs it via
+  allowlist entry that doesn't resolve to a real agent `name:`, and on any skill duplicated
+  across plugins whose copies aren't byte-identical. CI runs it via
   `.github/workflows/validate.yml`.
 - **Plugins actually load.** Static validation can't prove a component reached the CLI. If you
   touched a manifest or moved a component, install into a throwaway `COPILOT_HOME` and read
@@ -90,8 +91,8 @@ This repo has nothing to compile, lint, or unit-test in the app sense. Do **not*
   ```bash
   export COPILOT_HOME=$(mktemp -d)
   copilot plugin marketplace add .       # must run from the repo root
-  copilot plugin install neo-core@neo    # must say "Installed 3 skills."
-  copilot plugin install neo-product@neo # must say "Installed 4 skills."
+  copilot plugin install neo-core@neo    # must say "Installed 5 skills."
+  copilot plugin install neo-product@neo # must say "Installed 5 skills."
   copilot plugin list                    # confirms installed, enabled, and live directory
   copilot -p "List the exact names of every skill available to you and nothing else."
   ```
