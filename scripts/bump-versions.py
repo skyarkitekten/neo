@@ -7,6 +7,7 @@ For each plugins/<name>/, reads the non-merge commits in base..head that touched
 that directory (skipping `chore(release)` commits) and bumps the plugin's
 plugin.json and its plugins[] entry in .github/plugin/marketplace.json:
   `type!:` or a `BREAKING CHANGE` footer -> major, `feat` -> minor, anything else -> patch.
+A plugin whose plugin.json doesn't exist at <base-rev> is new and keeps its declared version.
 Prints one `<plugin> <old> -> <new>` line per bump; prints nothing if none.
 """
 import json
@@ -41,6 +42,10 @@ def level(base, head, plugin_dir):
     return rank
 
 
+def existed_at(rev, path):
+    return subprocess.run(["git", "cat-file", "-e", f"{rev}:{path}"], cwd=ROOT, capture_output=True).returncode == 0
+
+
 def bump(version, rank):
     major, minor, patch = (int(p) for p in version.split("."))
     if rank == 3:
@@ -62,6 +67,8 @@ def main():
     changed = False
     for entry in market["plugins"]:
         plugin_dir = entry["source"]
+        if not existed_at(base, f"{plugin_dir}/plugin.json"):
+            continue  # a new plugin ships at the version it was introduced with
         rank = level(base, head, plugin_dir)
         if not rank:
             continue
