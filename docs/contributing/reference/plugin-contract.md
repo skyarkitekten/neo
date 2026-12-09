@@ -12,9 +12,9 @@ fields, and the `neo-` naming convention.
 > carries no `agents/`, `skills/`, `.claude/`, or `.claude-plugin/` trees, and there is no
 > mirror or dual-manifest rule to maintain.
 
-Neo is a **monorepo of plugins**. Shipped plugins live under `plugins/`; today there are two,
-`plugins/neo-core/` (the coding and specification crew) and `plugins/neo-product/` (the
-Product loop). The repo root holds the marketplace manifest, docs, and dev-time-only
+Neo is a **monorepo of plugins**. Shipped plugins live under `plugins/`; today there are three,
+`plugins/neo-core/` (the coding and specification crew), `plugins/neo-product/` (the
+Product loop), and `plugins/neo-verification/` (the Verification loop). The repo root holds the marketplace manifest, docs, and dev-time-only
 tooling. Per-stack plugins (e.g. a hypothetical `plugins/neo-react/`) are added the same way
 `neo-core` is packaged — this contract governs all of them.
 
@@ -32,7 +32,8 @@ neo/
 │       └── neo.master-control.agent.md   # DEV-TIME agent (Copilot), never shipped
 ├── plugins/
 │   ├── neo-core/                     # a shipped plugin (see §1 for its shape)
-│   └── neo-product/                  # a shipped plugin — the Product loop
+│   ├── neo-product/                  # a shipped plugin — the Product loop
+│   └── neo-verification/             # a shipped plugin — the Verification loop
 ├── scripts/
 │   └── validate-plugins.py           # CI: asserts each plugin's Copilot manifests + allowlists are valid
 └── docs/                             # this spec, glossary, architecture, etc. — not shipped
@@ -150,7 +151,7 @@ Unlike a plugin tree, this file *is* repo-scoped, so `.github/plugin/` is the ri
 | `owner.name`            | `"skyarkitekten"`                     | Required.                                  |
 | `metadata.description`  | present                               | Required.                                  |
 | `metadata.version`      | semver string                         | Required.                                  |
-| `plugins[].name`        | `"neo-core"`, `"neo-product"`         | Required — one entry per shipped plugin.   |
+| `plugins[].name`        | `"neo-core"`, `"neo-product"`, `"neo-verification"` | Required — one entry per shipped plugin.   |
 | `plugins[].source`      | `"plugins/neo-core"`                  | Required — repo-root-relative path.        |
 | `plugins[].description` | present                               | Required.                                  |
 | `plugins[].version`     | semver, matching that plugin's `plugin.json` | Required.                           |
@@ -218,16 +219,17 @@ owned by [`hook-contract.md`](./hook-contract.md).
 ### 3.1 What must stay consistent
 
 - `name` — `"neo"` (marketplace top-level) and the per-plugin names (`"neo-core"`,
-  `"neo-product"`).
+  `"neo-product"`, `"neo-verification"`).
 - `version` — a plugin's `plugin.json` and its `plugins[].version` entry in the marketplace
   must agree. Plugins version **independently** of each other and of `metadata.version`, so
-  `neo-core` and `neo-product` are expected to sit at different numbers. Both are bumped
+  the plugins are expected to sit at different numbers. They are bumped
   together automatically after a merge to `main` that touches `plugins/**`:
   `.github/workflows/version-bump.yml` opens a PR from `scripts/bump-versions.py`, which
   derives the bump level from the Conventional Commit types of the commits that touched that
   plugin's directory (`!`/`BREAKING CHANGE` → major, `feat` → minor, anything else → patch),
-  skipping `chore(release)` commits; a plugin no commit touched is not bumped. It does not
-  touch `metadata.version`.
+  skipping `chore(release)` commits; a plugin no commit touched is not bumped, and a plugin whose
+  `plugin.json` did not exist at the base commit is new and keeps the version it was introduced
+  with. It does not touch `metadata.version`.
 - `license`, `author.name` / `owner.name` — identity describes one project.
 - `keywords[]` — kept meaningful per manifest.
 - `plugins[].source` — the repo-root-relative path to the plugin directory (e.g.
@@ -290,7 +292,8 @@ its upstream name unchanged (no `neo-` prefix), since its identity is owned else
 shipped plugin vendors a skill today; every current skill is Neo-authored. `neo-core` ships
 `neo-evidence-standard`, `neo-feature-authoring`, and `neo-task-authoring`; `neo-product` ships
 `neo-design-thinking`, `neo-evidence-standard`, `neo-product-requirements`, and
-`neo-systems-thinking`. `neo-evidence-standard` is duplicated into both plugins, because
+`neo-systems-thinking`; `neo-verification` ships `neo-evidence-manifest`, `neo-evidence-standard`,
+and `neo-verification-template`. `neo-evidence-standard` is duplicated into every plugin, because
 plugins can't share files (see [§1](#1-plugin-folder-shape), "No cross-plugin file
 references"). The per-plugin inventory lives in
 [`stack-plugin-contract.md` § What ships](./stack-plugin-contract.md#what-ships).

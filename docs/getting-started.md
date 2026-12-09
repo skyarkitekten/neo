@@ -68,5 +68,12 @@ copilot plugin install neo-core@neo
 copilot plugin install neo-product@neo
 ```
 
+To prove a change against its spec with evidence rather than review, add the optional
+Verification loop (0.2 preview):
+
+```
+copilot plugin install neo-verification@neo
+```
+
 Then invoke the crew from your project. Full setup — including the `AGENTS.md` your project needs
 and how stack plugins bind — is in [guides/installing-neo.md](./guides/installing-neo.md).

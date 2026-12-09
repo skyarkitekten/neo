@@ -20,6 +20,10 @@ holds manifests, docs, and dev-time-only tooling.
 - `plugins/neo-product/` — the optional Product loop. Agents (`product.engineer` orchestrator, plus
   `product.researcher`, `product.coach`, `design.thinking`, `systems.thinking`), the three product
   skills, its own copy of `neo-evidence-standard`, and its own copy of the hooks + logger.
+- `plugins/neo-verification/` — the optional Verification loop (0.2 preview). Agents
+  (`verification-loop` orchestrator, plus the independent `validator`), the
+  `neo-verification-template` and `neo-evidence-manifest` skills, its own copy of
+  `neo-evidence-standard`, the hooks + logger, and an opt-in locked-checks guard.
 - `.github/agents/` (repo root) — `master-control`, the **dev-time** agent that authors this
   harness config. Never shipped.
 - `.github/plugin/marketplace.json` — the marketplace manifest (stays at root, lists each plugin
@@ -48,7 +52,7 @@ shape, required manifest fields, and `neo-` naming. Copilot reads
 from `agents/` (`*.agent.md`), skills from `skills/`, hooks from
 `hooks/hooks.json` (v1 schema, `${PLUGIN_ROOT}`).
 
-The marketplace is `neo`. `neo-core` is the baseline; `neo-product` is opt-in.
+The marketplace is `neo`. `neo-core` is the baseline; `neo-product` and `neo-verification` are opt-in.
 
 > Copilot is the canonical, sole harness (issue #34). A Claude Code mirror may be regenerated
 > from the Copilot source later if there is demand.
@@ -59,6 +63,7 @@ The marketplace is `neo`. `neo-core` is the baseline; `neo-product` is opt-in.
 copilot plugin marketplace add skyarkitekten/neo
 copilot plugin install neo-core@neo
 copilot plugin install neo-product@neo   # optional — only if you need a PRD
+copilot plugin install neo-verification@neo   # optional — evidence-gated verification (0.2 preview)
 ```
 
 Copilot CLI also picks up the repo-root `.github/agents/` automatically for anyone working

@@ -1,0 +1,22 @@
+{
+  "name": "neo-verification",
+  "version": "0.2.0",
+  "description": "Neo verification loop \u2014 proves a change against its spec with evidence instead of a reviewer's impression: a Verification Loop orchestrator that pins the source, drafts and runs a verification plan, and decides the merge gate by evidence, plus an independent, read-only Neo Validator that tries to falsify the change and returns an evidence manifest. Ships the neo-verification-template and neo-evidence-manifest skills, an opt-in locked-checks guard (unregistered), and lifecycle-logging hooks. GitHub Copilot CLI manifest.",
+  "author": {
+    "name": "Chad Thomas"
+  },
+  "homepage": "https://github.com/skyarkitekten/neo",
+  "repository": "https://github.com/skyarkitekten/neo",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "verification",
+    "evidence",
+    "validation",
+    "hooks",
+    "observability"
+  ],
+  "agents": "agents/",
+  "hooks": "hooks/hooks.json",
+  "skills": "skills/"
+}

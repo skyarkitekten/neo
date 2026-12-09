@@ -39,6 +39,22 @@
         "hooks",
         "observability"
       ]
+    },
+    {
+      "name": "neo-verification",
+      "source": "plugins/neo-verification",
+      "description": "Verification-loop crew \u2014 a Verification Loop orchestrator and an independent Neo Validator that prove a change against its spec with evidence and gate the merge on it, with the verification-template and evidence-manifest skills and lifecycle-logging hooks.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Chad Thomas"
+      },
+      "license": "MIT",
+      "keywords": [
+        "agents",
+        "verification",
+        "evidence",
+        "hooks"
+      ]
     }
   ]
 }

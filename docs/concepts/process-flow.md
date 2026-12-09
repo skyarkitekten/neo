@@ -100,7 +100,10 @@ now the carrier rule fixed in [`task-handoff-schema.md`](../contributing/referen
 
 ## Boundary 2 — Coding → Verification
 
-`[target]`.
+`[target]`. The verifier side is previewed by the standalone `neo-verification` plugin (0.2):
+a human can run **Neo Verification Loop** against a draft PR today, but nothing in the Coding loop
+hands work to it or gates on its result yet. See
+[verification-loop.md](../contributing/design/verification-loop.md) § Rollout.
 
 **What crosses.** One **draft pull request** implementing one task, with its validation
 criteria green.

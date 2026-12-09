@@ -24,7 +24,7 @@ mechanical facts (paths, manifest keys) are `plugin-contract.md`'s; the design r
 | # | Decision |
 | --- | --- |
 | 1 | **Monorepo.** One repo, one marketplace, many plugins. |
-| 2 | **`neo-core` is the baseline; loop plugins and stack plugins are additive.** Every project installs `neo-core`. A **loop plugin** (`neo-product`) adds a whole loop; a **stack plugin** (`neo-react`, `neo-dotnet`, …) adds tech-specific skills. Both are opt-in. |
+| 2 | **`neo-core` is the baseline; loop plugins and stack plugins are additive.** Every project installs `neo-core`. A **loop plugin** (`neo-product`, `neo-verification`) adds a whole loop; a **stack plugin** (`neo-react`, `neo-dotnet`, …) adds tech-specific skills. Both are opt-in. |
 | 3 | **Stacks are generally skills, but not restricted to skills.** The IP is the harness; skills are what plug into it. |
 | 4 | **Many stack skills will be sourced from third-party OSS**, not authored here. |
 | 5 | **`master-control` stays in the repo and is not deployed.** It is the authoring prompt for building Neo, not a runtime agent. |
@@ -37,6 +37,7 @@ projects 1, 2, 5      neo-core + neo-react + neo-dotnet
 projects 3, 4         neo-core + neo-python + neo-agent-framework
 project 6             neo-core + neo-rust
 teams doing discovery neo-core + neo-product        (add a loop, not a stack)
+teams gating on proof neo-core + neo-verification   (add a loop, not a stack)
 ```
 
 ---
@@ -64,6 +65,7 @@ axes, and the Process tier is the one place they come apart.
 A **loop plugin** is Process-tier content — loops, roles, orchestration, observability — packaged
 separately because the loop itself is optional. `neo-product` is the first: teams that already
 have a PRD don't need the Product loop, so making every installer carry it would be dead weight.
+`neo-verification` is the second: evidence-gated verification is opt-in while it is a preview.
 What a loop plugin ships is still identical everywhere it *is* installed; only *whether* you run
 that loop varies.
 
@@ -103,7 +105,7 @@ same route that repo gets its `AGENTS.md`.
 | `code-reviewer` | `neo-core` | Same |
 | `feature-agent` | `neo-core` | |
 | `task-planner` | `neo-core` | |
-| `neo-evidence-standard` skill | `neo-core` | Duplicated into `neo-product` — a plugin cannot reference files outside its own directory |
+| `neo-evidence-standard` skill | `neo-core` | Duplicated into `neo-product` and `neo-verification` — a plugin cannot reference files outside its own directory |
 | `neo-feature-authoring` skill | `neo-core` | |
 | `neo-task-authoring` skill | `neo-core` | |
 | `product.engineer` (orchestrator) | `neo-product` | Entry point for the Product loop |
@@ -114,8 +116,14 @@ same route that repo gets its `AGENTS.md`.
 | `neo-product-requirements` skill | `neo-product` | Owns the PRD artifact and template |
 | `neo-design-thinking` skill | `neo-product` | |
 | `neo-systems-thinking` skill | `neo-product` | |
-| `neo-evidence-standard` skill | `neo-product` | Copy of `neo-core`'s; keep the two in step |
-| Lifecycle hooks + `log-event.{sh,ps1}` | `neo-core`, `neo-product` | Duplicated, not shared — a plugin cannot reference files outside its own directory |
+| `neo-evidence-standard` skill | `neo-product` | Copy of `neo-core`'s; keep every copy in step |
+| `verification-loop` (orchestrator) | `neo-verification` | Entry point for the Verification loop; standalone, not yet handed work by `neo-core` |
+| `validator` | `neo-verification` | Independent, read-only falsification; delegated to only by `verification-loop` |
+| `neo-verification-template` skill | `neo-verification` | Owns the verification plan and case matrix |
+| `neo-evidence-manifest` skill | `neo-verification` | Owns the proof rule, risk tiers, and evidence manifest |
+| `neo-evidence-standard` skill | `neo-verification` | Copy of `neo-core`'s; keep every copy in step |
+| `guard-locked-checks.{sh,ps1}` | `neo-verification` | Opt-in `preToolUse` lock guard, shipped unregistered |
+| Lifecycle hooks + `log-event.{sh,ps1}` | `neo-core`, `neo-product`, `neo-verification` | Duplicated, not shared — a plugin cannot reference files outside its own directory |
 | `enforce-guardrails.{sh,ps1}` | `neo-core`, `neo-product` | Opt-in `preToolUse` guardrail scripts, shipped unregistered; duplicated like the logger |
 | `analyze_agent_logs.py` | `neo-core` | Analyzes logs the core hooks emit — ships with them |
 | **`master-control`** | **nothing** | Dev-time only |
