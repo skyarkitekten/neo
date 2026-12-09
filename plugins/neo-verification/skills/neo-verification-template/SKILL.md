@@ -9,6 +9,8 @@ A spec says what we want. It does not prove what we got. This skill produces the
 
 The spec is an input. The evidence is the deliverable.
 
+This skill owns the plan: its structure, case matrix, and result definitions. What counts as *proof* — the proof rule, risk tiers, integrity audit, and the evidence manifest attached to a PR — is owned by the `neo-evidence-manifest` skill. Don't restate one in the other.
+
 Worked example: `assets/example.md` (a full plan for one story). Copy its *structure*, not its repository-specific details.
 
 ## Principles
