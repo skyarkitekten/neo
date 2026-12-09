@@ -68,6 +68,18 @@ It adds the **Neo Product Engineer** orchestrator plus Product Researchers and t
 desirability / feasibility lenses, and it ends at a PRD the BE accepts. It is **upstream of**, not
 a replacement for, `feature-agent` and `task-planner`. Skip it if a PRD already exists.
 
+To prove a change against its spec with evidence, install the Verification loop (0.2 preview):
+
+```
+copilot plugin install neo-verification@neo
+```
+
+It adds **Neo Verification Loop**, which drafts and runs a verification plan and recommends a merge
+gate decided by evidence, and **Neo Validator**, an independent read-only verifier that returns an
+evidence manifest. It is standalone: select Verification Loop as the session agent and give it a
+task, feature, or draft PR. Your `AGENTS.md` should name your test commands and where verification
+plans live.
+
 This is a **loop plugin** — Process-tier capability packaged separately because the loop itself is
 optional. See
 [../contributing/reference/stack-plugin-contract.md](../contributing/reference/stack-plugin-contract.md).

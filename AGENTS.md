@@ -34,6 +34,12 @@ plugins/neo-product/                 The Product loop — same shape, grouped by
   skills/                            Copilot skills — neo-<name>/SKILL.md
   hooks/hooks.json                   Copilot hook config (v1 schema, ${PLUGIN_ROOT})
   hooks/scripts/log-event.sh         its own copy — plugins can't share files
+plugins/neo-verification/            The Verification loop (0.2 preview) — same shape:
+  plugin.json                        Copilot plugin manifest
+  agents/                            neo.<role>.agent.md
+  skills/                            Copilot skills — neo-<name>/SKILL.md
+  hooks/hooks.json                   Copilot hook config (v1 schema, ${PLUGIN_ROOT})
+  hooks/scripts/                     its own logger copy + opt-in guard-locked-checks (unregistered)
 .github/plugin/marketplace.json      Copilot marketplace (root, lists plugins[])
 .github/agents/neo.master-control.agent.md   DEV-TIME agent (Copilot), never shipped
 scripts/validate-plugins.py          CI plugin check (manifests + hooks + agents: allowlists)
@@ -50,8 +56,9 @@ The shipped agents:
 
 | Plugin                 | Agents                                                                                                                                                    |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `plugins/neo-core/`    | `business-engineer` (Specification-loop orchestrator), `technical-engineer` (Coding-loop orchestrator — start here for one task), `researcher`, `implementation-planner`, `code-writer`, `code-reviewer`, `feature-agent`, `task-planner`, `verification-loop` (proof orchestrator — pins the source, drafts and runs the verification plan, decides the merge gate by evidence) |
+| `plugins/neo-core/`    | `business-engineer` (Specification-loop orchestrator), `technical-engineer` (Coding-loop orchestrator — start here for one task), `researcher`, `implementation-planner`, `code-writer`, `code-reviewer`, `feature-agent`, `task-planner` |
 | `plugins/neo-product/` | `product.engineer` (orchestrator — start here), `product.researcher`, `product.coach`, `design.thinking`, `systems.thinking`                              |
+| `plugins/neo-verification/` | `verification-loop` (proof orchestrator — start here; pins the source, drafts and runs the verification plan, decides the merge gate by evidence), `validator` (independent, read-only falsification; returns an evidence manifest). Standalone — not yet wired into the Coding loop |
 
 `master-control` is dev-time only and lives at the repo root, never in a plugin.
 
@@ -92,6 +99,7 @@ This repo has nothing to compile, lint, or unit-test in the app sense. Do **not*
   copilot plugin marketplace add .       # must run from the repo root
   copilot plugin install neo-core@neo    # must say "Installed 3 skills."
   copilot plugin install neo-product@neo # must say "Installed 4 skills."
+  copilot plugin install neo-verification@neo # must say "Installed 3 skills."
   copilot plugin list                    # confirms installed, enabled, and live directory
   copilot -p "List the exact names of every skill available to you and nothing else."
   ```
@@ -133,6 +141,7 @@ To clean up when done:
 ```console
 copilot plugin uninstall neo-core
 copilot plugin uninstall neo-product   # if installed
+copilot plugin uninstall neo-verification   # if installed
 copilot plugin marketplace remove neo
 ```
 

@@ -91,6 +91,8 @@ One step upstream of Feature→Task, and interactive with the BE in the same way
 - **Live:** Product loop (`neo-product` — the Product Engineer, Product Researchers, and the three
   lenses); Specification-loop design; `neo-task-authoring` skill + `task-planner` agent, and
   `neo-feature-authoring` skill + `feature-agent` (GitHub Copilot).
+- **Preview:** Verification loop (`neo-verification` 0.2 — Verification Loop orchestrator and the
+  independent Validator), standalone and not yet wired into the Coding loop.
 - **Target (Diagram 2, not yet specced):** Coding loop and Verification / Operations loop.
 
 ## Open threads
