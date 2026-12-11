@@ -40,17 +40,22 @@ appear in the picker — see [installing-neo.md](./installing-neo.md).
 The Specification loop starts from a **PRD/requirements segment**. If you already have one, skip
 to step 1.
 
-If you don't, that's the Product loop's job. Invoke **Neo Product Engineer** with the problem or
-opportunity — not a solution. It fans out Product Researchers, runs the **viability**,
-**desirability**, and **feasibility** lenses, synthesizes, and produces a PRD.
+If you don't, select **Neo Product Engineer** in a Copilot desktop project session and give it the
+problem or opportunity — not a solution. It fans out Product Researchers and runs the **viability**,
+**desirability**, and **feasibility** lenses in separate coordinated sessions. Each lens can ask you
+questions in its own session; answer there or in the Product Engineer chat if the app shows the
+same question there. The lenses report findings back without sharing their full conversations.
+Product Engineer synthesizes those findings and brings the finished PRD into your workspace.
 
-It stops for you twice: once at synthesis, to decide whether the problem is worth pursuing at all,
-and once at the end, where you **accept the PRD**. That acceptance is
+You decide whether to proceed at synthesis, then **accept the PRD** at the end. That acceptance is
 [Boundary 0](../concepts/process-flow.md#boundary-0--product--specification) — the PRD is the
 artifact that crosses it, and it's what you segment in step 1.
 
 The loop is **upstream of**, not a replacement for, `feature-agent` and `task-planner`. It answers
 *what should exist, and why*; the Specification loop answers *what to build*.
+
+Without desktop session tools, Product Engineer can hand you a scoped assignment to run with a
+lens you select directly. A directly selected lens asks and reports in its own chat.
 
 ## The Specification loop, step by step
 
