@@ -23,9 +23,10 @@ write `docs/design/<topic>/checkpoints/<checkpoint-id>.md` with these sections:
 
 Use the checkpoint ID assigned by the Product Engineer. Commit only the activity's artifacts and
 handoff, following the consuming repository's commit conventions. Push the sub-branch without force
-and open or update a PR with that branch as the head and the **parent feature branch** as the explicit
-base (for example, `gh pr create --base <parent> --head <sub-branch>` for a new PR). Verify the live
-PR's head and base, then return its URL, checkpoint ID, handoff path, and commit SHA to the Product
-Engineer. Do not approve or merge the PR. If a push or PR fails, return the persisted local commit
+and open a draft PR or update the existing PR with that branch as the head and the **parent feature
+branch** as the explicit base (for example, `gh pr create --draft --base <parent> --head <sub-branch>`).
+Verify the live PR's head and base, then return its URL, checkpoint ID, handoff path, and commit SHA
+to the Product Engineer. Leave marking the PR ready, approving it, and merging it to a human.
+If a push or PR fails, return the persisted local commit
 and exact blocker; never report it as integrated. Do not begin a new activity on the same sub-branch.
 Report missing prerequisites to the Product Engineer rather than doing unassigned activities to fill the gap.
