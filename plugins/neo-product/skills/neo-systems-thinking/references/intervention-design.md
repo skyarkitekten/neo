@@ -114,7 +114,7 @@ No intervention plan survives contact with reality perfectly. Define:
 
 ### 9. Save the Plan
 
-Write to `docs/design/system-models/<topic>-intervention.md`.
+Write to `docs/design/<topic>/<topic>-intervention.md`.
 
 ## Output Format
 

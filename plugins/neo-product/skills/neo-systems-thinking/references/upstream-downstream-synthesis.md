@@ -104,7 +104,7 @@ Common patterns:
 
 ### 7. Save the Analysis
 
-Write to `docs/design/system-models/<topic>-dependencies.md`.
+Write to `docs/design/<topic>/<topic>-dependencies.md`.
 
 ## Output Format
 

@@ -13,7 +13,8 @@
 
 Confirm prerequisites:
 
-- A problem frame exists in `docs/design/problem-frames/` — if not, run Problem Framing first
+- A problem frame exists in the topic folder or is linked from the ledger (legacy: `docs/design/problem-frames/`).
+  Otherwise run Problem Framing first.
 - Select 1–3 HMW questions as ideation prompts
 - List any constraints (technical, regulatory, time, budget) that bound the solution space
 
@@ -69,7 +70,7 @@ For each top-ranked concept, expand into a concept card:
 
 ### 5. Save the Ideation Summary
 
-Write to `docs/design/ideation/<topic>.md`.
+Write to `docs/design/<topic>/<topic>-ideation.md`.
 
 ## Output Format
 

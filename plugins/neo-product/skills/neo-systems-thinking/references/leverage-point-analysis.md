@@ -107,7 +107,7 @@ Meadows emphasized that leverage points are often counter-intuitive. Check for:
 
 ### 6. Save the Analysis
 
-Write to `docs/design/system-models/<topic>-leverage-points.md`.
+Write to `docs/design/<topic>/<topic>-leverage-points.md`.
 
 ## Output Format
 

@@ -58,7 +58,8 @@ Use the routing table above. If unsure, start with **Stakeholder Mapping**.
 
 ### 2. Check for Existing Artifacts
 
-Search `docs/design/` for prior work:
+Read `docs/design/<topic>/<topic>-ledger.md` first when it exists. Check the linked artifacts and
+the topic folder before searching the shared and legacy directories below:
 
 - `docs/design/stakeholder-maps/`
 - `docs/design/empathy-maps/`
@@ -79,13 +80,15 @@ that activity, clearly labeling the output as based on defaults rather than the 
 
 ### 4. Save the Output
 
-Each activity produces a markdown document in its designated `docs/design/` subfolder. Follow the output format
-specified in the reference file.
+Write new topic-specific artifacts alongside the ledger in `docs/design/<topic>/`, using the filenames
+specified in the activity references. Keep existing shared personas and stakeholder maps reusable by
+linking them; do not move or duplicate legacy artifacts merely to conform to the new layout.
 
 ### 5. Determine the Next Step
 
 After completing an activity, recommend the logical next step from the workflow sequence. Cross-reference the routing
-table to guide the user forward.
+table to guide the user forward. In a Product-loop run, checkpoint the activity using the
+[facilitator handoff contract](../neo-product-requirements/references/product-checkpoint.md) before starting another.
 
 ### Handling Multiple Activities
 

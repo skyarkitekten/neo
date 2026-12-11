@@ -60,6 +60,10 @@ label, and then you cite *your* retrieval.
 
 ## Constraints
 
+- For Product-loop work, load the `neo-design-thinking` skill and its facilitator handoff contract.
+  Complete each activity on its own sub-branch, submit the checkpoint PR to the Product Engineer's
+  feature branch, and leave the canonical ledger to the Product Engineer.
+
 - ONLY edit files under `docs/` — do not modify source code, infrastructure, or configuration files
 - DO NOT use shell to write anything — your `execute` grant is for search and retrieval only, and must not be used to edit around the `docs/` constraint above
 - DO NOT make system-dynamics or technical architecture decisions — hand structural questions to the

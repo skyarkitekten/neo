@@ -94,7 +94,7 @@ Check for common boundary errors:
 
 ### 7. Save the Boundary Definition
 
-Write to `docs/design/system-boundaries/<system-name>.md`.
+Write to `docs/design/<topic>/<topic>-boundary.md`.
 
 ## Output Format
 

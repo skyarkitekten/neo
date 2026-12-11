@@ -71,7 +71,7 @@ graph TB
 
 ### 6. Save the Stakeholder Map
 
-Write to `docs/design/stakeholder-maps/<project-or-domain>.md`.
+Write to `docs/design/<topic>/stakeholders-<project-or-domain>.md`.
 
 ## Output Format
 

@@ -106,7 +106,7 @@ For each stock, evaluate:
 
 ### 7. Save the Map
 
-Write to `docs/design/system-models/<topic>-stocks-flows.md`.
+Write to `docs/design/<topic>/<topic>-stocks-flows.md`.
 
 ## Output Format
 
