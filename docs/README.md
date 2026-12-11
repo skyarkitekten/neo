@@ -38,7 +38,7 @@ Start at **[`contributing/README.md`](./contributing/README.md)** — the contri
 - **Authoring & operations** (`contributing/guides/`) — agent authoring, observability,
   enforcement.
 - **Design rationale** (`contributing/design/`) — the framework gap analysis and the peer
-  comparative analysis.
+  comparison through Neo's proposed shift to verification-driven, on-the-loop oversight.
 
 ## The one rule (both doors)
 

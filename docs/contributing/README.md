@@ -51,8 +51,13 @@ says who owns what.
 - [design/framework-gap-analysis.md](./design/framework-gap-analysis.md) — Neo measured against the
   OODA / PDCA / Double-Diamond baseline: where it holds, where it's ahead, and the G1–G5 gaps.
 - [design/comparative-analysis.md](./design/comparative-analysis.md) — Neo compared with
-  Superpowers, agent-skills, Matt Pocock's skills, spec-kit, and hve-core: where Neo is
-  distinctive, the C1–C15 gaps, and what to borrow.
+  Superpowers, agent-skills, Matt Pocock's skills, spec-kit, and hve-core through the goal of
+  on-the-loop oversight: delegated authority, verification, feedback, and what to borrow.
+  Includes [per-framework breakdowns](./design/comparative-analysis.md#framework-breakdowns)
+  of similarities, contrasts, Neo's advantages, and adoption candidates.
+- [design/framework-adoption-summary.md](./design/framework-adoption-summary.md) — the peer
+  adoption findings consolidated against G1–G5: candidate mechanisms, coverage limits,
+  evaluation priorities, and unresolved decisions.
 
 ## Who owns what
 
@@ -62,7 +67,8 @@ says who owns what.
 | What Neo is, the loops, the core rule | [../concepts/architecture.md](../concepts/architecture.md) |
 | Loop boundaries, integration modes, KPI settlement | [../concepts/process-flow.md](../concepts/process-flow.md) |
 | Framework gap analysis (OODA–PDCA baseline, G1–G5) | [design/framework-gap-analysis.md](./design/framework-gap-analysis.md) |
-| Peer comparison (Superpowers, agent-skills, Pocock, spec-kit, hve-core; C1–C15) | [design/comparative-analysis.md](./design/comparative-analysis.md) |
+| Peer comparison and on-the-loop product direction | [design/comparative-analysis.md](./design/comparative-analysis.md) |
+| Peer adoption synthesis against G1–G5 | [design/framework-adoption-summary.md](./design/framework-adoption-summary.md) |
 | Plugin folder shape, manifest fields, `neo-` naming | [reference/plugin-contract.md](./reference/plugin-contract.md) |
 | Core/stack split, tiers, loop plugins, stack-skill discovery | [reference/stack-plugin-contract.md](./reference/stack-plugin-contract.md) |
 | The Task handoff artifact | [reference/task-handoff-schema.md](./reference/task-handoff-schema.md) |

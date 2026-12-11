@@ -171,6 +171,8 @@ Carried forward from the dialog; none are settled:
 
 ## Related
 
+- [framework-adoption-summary.md](./framework-adoption-summary.md) — consolidates peer adoption
+  candidates against G1–G5, preserving unresolved decisions and the original gap register.
 - [process-flow.md](../../concepts/process-flow.md) — owns the boundaries, the two fits, the KPI falsifiability
   gate, and the captive-population rule this analysis measures against.
 - [architecture.md](../../concepts/architecture.md) — owns the loops and the verify/validate core rule.
