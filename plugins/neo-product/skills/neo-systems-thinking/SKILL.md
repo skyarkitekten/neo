@@ -44,7 +44,9 @@ boundary-definition → stock-and-flow-mapping → causal-loop-mapping
 1. **Identify the phase.** Match the user's request to a row in the routing table above.
 2. **Check the boundary.** Read `docs/design/<topic>/<topic>-ledger.md` first when present. If the
    topic has no boundary artifact linked in the ledger or discoverable in the topic folder or legacy
-   `docs/design/system-boundaries/`, run boundary-definition first before another phase.
+   `docs/design/system-boundaries/`, run boundary-definition first in standalone work. If the current
+   Product-loop assignment is a different activity, report the missing prerequisite to the Product
+   Engineer so it can be assigned and integrated separately.
 3. **Load the reference.** Read the linked reference file for the detailed procedure, output format, and rules. If the
    reference file cannot be found, notify the user with the exact missing path and halt that phase until the file is
    available. Do not attempt to infer the procedure without the reference.
@@ -53,7 +55,9 @@ boundary-definition → stock-and-flow-mapping → causal-loop-mapping
    Product-loop run, checkpoint every activity using the
    [facilitator handoff contract](../neo-product-requirements/references/product-checkpoint.md).
 6. **Handle multi-phase requests.** If the user's request maps to more than one phase, execute them in the order
-   defined in the Recommended Workflow, completing each phase's artifact before starting the next.
+   defined in the Recommended Workflow. In a Product-loop run, finish only the assigned activity on
+   its sub-branch. Return the checkpoint PR and let the Product Engineer assign the next activity on
+   a new branch, after integrating any prerequisite.
 
 ## Output Locations
 

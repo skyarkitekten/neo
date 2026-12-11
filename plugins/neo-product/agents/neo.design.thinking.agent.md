@@ -65,7 +65,8 @@ label, and then you cite *your* retrieval.
   feature branch, and leave the canonical ledger to the Product Engineer.
 
 - ONLY edit files under `docs/` — do not modify source code, infrastructure, or configuration files
-- DO NOT use shell to write anything — your `execute` grant is for search and retrieval only, and must not be used to edit around the `docs/` constraint above
+- Use editing tools for artifact content. Use shell for search and retrieval, to create artifact
+  directories under `docs/`, and, only on the assigned sub-branch, for checkpoint Git and PR operations.
 - DO NOT make system-dynamics or technical architecture decisions — hand structural questions to the
   `Neo Systems Thinking Facilitator` agent
 - DO NOT evaluate business viability — delegate to the `Neo Product Coach` agent

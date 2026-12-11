@@ -7,7 +7,7 @@ the facilitator directly for a Product-loop topic. Do not write to the parent le
 
 Before writing, verify the topic, checkpoint ID, parent branch and current branch. The current branch
 must be the activity's sub-branch, distinct from both the parent and the repository default branch.
-If the parent or assignment is unknown, stop before committing or pushing and identify the missing
+If the parent or assignment is unknown, stop before editing, committing, or pushing and identify the missing
 input. Read the parent ledger from your base before asking questions; don't repeat settled questions.
 
 At the end of each completed activity, including when a session ends at that activity boundary,
@@ -27,5 +27,5 @@ and open or update a PR with that branch as the head and the **parent feature br
 base (for example, `gh pr create --base <parent> --head <sub-branch>` for a new PR). Verify the live
 PR's head and base, then return its URL, checkpoint ID, handoff path, and commit SHA to the Product
 Engineer. Do not approve or merge the PR. If a push or PR fails, return the persisted local commit
-and exact blocker; never report it as integrated. Do not begin a new activity on an open PR's
-sub-branch.
+and exact blocker; never report it as integrated. Do not begin a new activity on the same sub-branch.
+Report missing prerequisites to the Product Engineer rather than doing unassigned activities to fill the gap.

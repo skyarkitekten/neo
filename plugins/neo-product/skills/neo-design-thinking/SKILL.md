@@ -94,6 +94,8 @@ table to guide the user forward. In a Product-loop run, checkpoint the activity 
 
 If the user requests multiple activities at once, execute them in the recommended workflow sequence, completing and
 saving each artifact before starting the next. Reference the prior artifact as input to the subsequent activity.
+In a Product-loop run, finish only the assigned activity on its sub-branch. Return the checkpoint PR and let the
+Product Engineer assign the next activity on a new branch, after integrating any prerequisite.
 
 ## Shared Rules
 
