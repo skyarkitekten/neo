@@ -23,7 +23,7 @@ the PRD this loop emits is what the BE then segments into features.
   - **Phase 5 — Produce the PRD** — the artifact that leaves this loop
 - **Sub-capabilities** — separate invokable agents the orchestrator delegates to, not prompt
   sections of one agent.
-- **Output:** a **PRD**, written to `docs/design/requirements/`, crossing the existing
+- **Output:** a **PRD**, written to `docs/design/requirements/<feature>/prd.md`, crossing the existing
   `PRD → Specification` boundary. The PRD must be *segmentable* — that is the handoff
   contract. The orchestrator does not invoke the Specification loop itself.
 

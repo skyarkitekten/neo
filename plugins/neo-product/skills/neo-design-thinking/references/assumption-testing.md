@@ -63,7 +63,7 @@ For each experiment, specify what happens with the result:
 
 ### 5. Save the Test Plan
 
-Write to `docs/design/assumption-tests/<topic>.md`.
+Write to `docs/design/<topic>/<topic>-assumption-tests.md`.
 
 ## Output Format
 

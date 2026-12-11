@@ -14,8 +14,8 @@
 
 Before framing the problem, ensure sufficient empathy data exists:
 
-- Check `docs/design/empathy-maps/` for empathy research
-- Check `docs/design/personas/` for user profiles
+- Check the topic folder and ledger before looking in legacy `docs/design/empathy-maps/` and
+  shared `docs/design/personas/`
 - If evidence is thin, recommend running Empathy Mapping first
 
 Summarize the key findings that will inform the problem statement.
@@ -62,7 +62,7 @@ The highest-priority HMW questions become the starting points for ideation.
 
 ### 5. Save the Problem Frame
 
-Write to `docs/design/problem-frames/<topic>.md`.
+Write to `docs/design/<topic>/<topic>-problem-frame.md`.
 
 ## Output Format
 

@@ -186,6 +186,11 @@ If ambiguous, ask.
 
 ## Supporting References
 
+The Product Engineer uses [the ledger template](assets/product-ledger-template.md) to track phase
+gates and standing requirements for a discovery topic. Design and Systems Thinking facilitators
+submit activity checkpoints using the [facilitator handoff contract](references/product-checkpoint.md).
+The ledger is not the PRD; the PRD remains in `docs/design/requirements/<feature>/`.
+
 | Activity                            | Reference                                                                     |
 | ----------------------------------- | ----------------------------------------------------------------------------- |
 | PRD canonical template and assembly | [prd-assembly.md](./references/prd-assembly.md)                               |

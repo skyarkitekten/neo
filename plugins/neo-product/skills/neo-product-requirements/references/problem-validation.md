@@ -15,10 +15,10 @@ Search for existing validation work:
 
 | Source                   | Location                        | What It Provides                                  |
 | ------------------------ | ------------------------------- | ------------------------------------------------- |
-| Problem frames           | `docs/design/problem-frames/`   | POV statements, HMW questions                     |
+| Problem frames           | Topic ledger or legacy `docs/design/problem-frames/`    | POV statements, HMW questions                     |
 | Product Coach assessment | Product Coach output            | Business Model Canvas, value proposition analysis |
-| Assumption tests         | `docs/design/assumption-tests/` | Validated/invalidated beliefs                     |
-| Empathy maps             | `docs/design/empathy-maps/`     | User pain points and needs                        |
+| Assumption tests         | Topic ledger or legacy `docs/design/assumption-tests/`  | Validated/invalidated beliefs                     |
+| Empathy maps             | Topic ledger or legacy `docs/design/empathy-maps/`       | User pain points and needs                        |
 
 If a validated problem statement already exists, summarize it and proceed to Stakeholder Impact Analysis.
 

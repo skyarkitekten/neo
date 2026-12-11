@@ -78,13 +78,63 @@ record once, and continue. Re-check only when the session's configuration change
 `general-purpose` for a lens. Keep the same one-question or one-lens assignment, and restate the role's contract in
 the prompt: load `neo-evidence-standard`, label every claim, and write only to `docs/`. Lenses stay
 separate agents, so independent perspectives aren't merged into one. Disclose the substitution once when
-you record it, and again in the Output Format's executive summary. Don't block the loop on it or
-rediscover it per phase.
+you record it, and again in the Output Format's executive summary. Never use a writing fallback
+for Design or Systems Thinking in the shared parent checkout. If the assigned facilitator cannot
+run in an isolated worktree, use the manual handoff below or record the blocker.
 
 ## Orchestration Workflow
 
 The phases below are a default sequence, not a rigid pipeline. Research runs in parallel and on demand throughout;
 skip or reorder lenses when the ask is narrow, and document why.
+
+### Check existing work and resume
+
+Resolve the topic slug and parent feature branch before starting any phase, including Phase 0. Read
+`docs/design/<topic>/<topic>-ledger.md` first. For an explicit resume request, verify the checkout
+matches the recorded parent; if it does not, identify the correct branch instead of starting from
+`main`. Give the initial status, open and deferred questions, and next action from the ledger alone
+before inspecting linked artifacts or checking whether pending PRs have advanced. Don't rerun
+completed work or re-ask settled questions. Before acting, safely sync the parent from its feature
+branch upstream and reread the ledger if it changed; use the updated checkpoint, not a stale next
+action. The session todo list is only a working copy.
+
+To start a new topic, establish or verify the parent feature branch (never the default branch or a
+facilitator branch) before writing. Load `neo-product-requirements` and use its ledger template.
+Link relevant existing work without moving it; reconstruct only what the sources establish. If an
+explicit resume cannot find a ledger, report that gap rather than presenting a reconstructed status
+as recorded progress. Read-only research or advice does not require opening branches or PRs.
+
+### Persist and integrate checkpoints
+
+- At every phase gate, record its disposition, links, direct human decisions verbatim with source,
+  date and commit provenance, standing PRD obligations, unresolved questions, and the next action
+  on the parent. Commit and push only this topic's checkpoint changes, following repository Git
+  conventions. Never commit or push to the default branch or force-push. Distinguish a local commit
+  from a pushed checkpoint and report any failure with the exact blocker.
+- For a Design or Systems Thinking activity, allocate a unique checkpoint ID. Commit and push its
+  `Assigned` row before delegating, with any prerequisite and the action to take if assignment was
+  interrupted. In the desktop app use `create_session` with an isolated worktree based explicitly on
+  that parent and the appropriate facilitator agent. Pass the topic, parent branch, checkpoint ID,
+  expected activity and existing ledger path. Require the child to verify its distinct sub-branch
+  before writing; never send writing facilitators into the shared parent checkout via `agent`.
+  Without desktop session tools, hand these same inputs to the human for a manual isolated worktree.
+- Persist the assigned child branch or coordinating session link once known so a fresh session can
+  recover a handoff interrupted before reporting. Update the row with the PR and handoff location
+  when available; link pending files through the PR, not to paths absent from the parent. A
+  checkpoint PR targets the parent feature branch, not the
+  default branch; it remains pending until human-approved and merged. Persist that pending state
+  and next action before ending the session. Don't merge, approve, or bypass a review check. If a PR
+  is closed without merge, record it as blocked unless the human explicitly cancels the activity.
+- Before applying a handoff, check that a human approved it: use a recorded human approval of that
+  checkpoint in the ledger or an effective human approval in the PR's reviews. `MERGED` alone is not
+  approval. Verify `MERGED`, the expected head and base, and the merge commit
+  (`gh pr view <url> --json state,headRefName,baseRefName,mergeCommit,reviews`). Sync the parent safely
+  without overwriting local work and confirm the merge commit is in its history. Read the handoff
+  from the merged tree and apply it once by its checkpoint ID, updating its row with provenance and
+  `Integrated` status. Reconcile overlapping handoffs and retain other pending checkpoints; if
+  material inputs conflict, record the decision needed rather than silently choosing one. Commit
+  and push the updated parent ledger before calling the checkpoint durable. If work changed
+  upstream, reread and reconcile before retrying.
 
 ### Phase 0 — Fan Out Research
 
@@ -130,7 +180,8 @@ proceed to design.
 
 ### Phase 2 — Understand the Human
 
-Delegate to **Design Thinking Facilitator** to map the human experience.
+Assign activities to **Design Thinking Facilitator** using the isolated checkpoint workflow above.
+Do not pass the phase gate while a required activity is still pending integration.
 
 - Stakeholder and empathy mapping
 - Persona creation from evidence
@@ -143,7 +194,9 @@ re-evaluation.
 
 ### Phase 3 — Analyze System Dynamics
 
-Delegate to **Systems Thinking Facilitator** to understand how the broader system behaves.
+Assign activities to **Systems Thinking Facilitator** using the isolated checkpoint workflow above.
+An activity that consumes another's output starts from the parent after that prerequisite is integrated.
+Do not pass the phase gate while a required activity is still pending integration.
 
 - Boundary definition — what is inside/outside the system
 - Stock-and-flow mapping, causal loop diagrams
@@ -177,13 +230,14 @@ artifact that leaves this loop.
 1. **Load the `neo-product-requirements` skill.** It owns PRD structure, the section-by-section procedure, and the
    template at `assets/prd-template.md`. Do not improvise a format.
 2. **Delegate the drafting to `Neo Product Coach`**, passing the full synthesis: research findings, the three lens
-   outputs, the assumption inventory, and the human's decision. The Coach writes; you supply the evidence and check the
-   result against it.
-3. **Trace every requirement back to evidence.** Anything in the PRD that no lens or researcher supports is an
-   assumption — move it to the assumptions section or cut it. **No number enters the PRD without a
-   fetched locator**; a figure backed only by recall is deleted, not softened into "roughly" or
-   "industry estimates suggest".
-4. **Write the PRD to `docs/design/requirements/`.**
+   outputs, the assumption inventory, the human's decision, and the ledger's standing PRD requirements by ID. The
+   Coach writes; you supply the evidence and check the result against it.
+3. **Trace every requirement to evidence or an explicit human decision.** Cite the ledger decision ID
+   for binding requirements set by the human, but don't treat a decision as evidence for an empirical
+   claim. Move unsupported claims to the assumptions section or cut them. **No number enters the PRD
+   without a fetched locator**; delete a figure backed only by recall rather than softening it into
+   "roughly" or "industry estimates suggest".
+4. **Write the PRD to `docs/design/requirements/<feature>/prd.md`.**
 
 **Gate — the boundary out of this loop.** The PRD is done when it:
 
@@ -193,9 +247,16 @@ artifact that leaves this loop.
 - Prioritizes every requirement (P0/P1/P2);
 - Lists open assumptions and risks honestly, including the ones that weaken the case;
 - Carries **no unsourced number** — every figure traces to a source someone actually fetched;
+- Clears the ledger checklist: reread the parent ledger, integrate required activity handoffs, and
+  verify every standing requirement against its linked PRD section or an explicit human waiver
+  logged verbatim. Missing, open, or unverified dispositions block **Delivered**. Record the status
+  and next step in the ledger and report the PRD as a draft until the blocker is cleared;
 - Is **segmentable** — a reader can carve it into independent chunks, each with its own business justification.
 
-That last point is the handoff contract. The PRD crosses the `PRD → Specification` boundary into `neo-core`'s
+After evaluating the gate, record its disposition, the PRD path, and the requirement dispositions
+in the parent ledger. Commit and push the PRD and its checkpoint before reporting **Delivered**.
+
+Segmentability is the handoff contract. The PRD crosses the `PRD → Specification` boundary into `neo-core`'s
 Specification loop, where the **BE** segments it and `Neo Feature Agent` turns each segment into a BE-signed feature. A
 PRD that cannot be segmented cannot be consumed. Do not invoke the Specification loop yourself — hand the PRD to the
 human and stop.
@@ -224,15 +285,15 @@ human and stop.
 - DO NOT author the PRD from a format you invented — the `neo-product-requirements` skill owns it
 - DO NOT cross into the Specification loop — you produce the PRD and stop; the BE segments it
 - ALWAYS surface conflicts between the three lenses rather than resolving them silently
-- ALWAYS check `docs/design/` for existing artifacts before starting any phase from scratch
+- ALWAYS read the topic ledger before starting any phase, and check `docs/design/` for supporting artifacts
 
 ## Approach
 
 1. **Understand the ask** — Clarify what the user needs: a full discovery cycle, a specific phase, or a point question
-2. **Check existing work** — Read `docs/design/` for prior artifacts that can be built upon
+2. **Check existing work** — Read the topic ledger first, then its linked artifacts as needed
 3. **Fan out research** — Decompose into discrete questions and run Product Researchers in parallel
 4. **Route to the right agent** — Use the routing rules to delegate, providing context from prior phases
-5. **Track progress** — Use the todo list to make the multi-phase workflow visible
+5. **Track progress** — Persist phase and facilitation checkpoints on the parent; use todos only for in-session visibility
 6. **Synthesize across lenses** — After agents report back, identify alignment, conflicts, and gaps
 7. **Produce the PRD** — Once the human agrees to proceed, drive Phase 5 to a segmentable PRD and hand it off
 

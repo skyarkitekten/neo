@@ -42,30 +42,38 @@ boundary-definition → stock-and-flow-mapping → causal-loop-mapping
 ## How to Use This Skill
 
 1. **Identify the phase.** Match the user's request to a row in the routing table above.
-2. **Check the boundary.** If the matched phase is not boundary-definition and no prior boundary artifact exists in
-   `docs/design/system-boundaries/`, run boundary-definition first before proceeding to the requested phase.
+2. **Check the boundary.** Read `docs/design/<topic>/<topic>-ledger.md` first when present. If the
+   topic has no boundary artifact linked in the ledger or discoverable in the topic folder or legacy
+   `docs/design/system-boundaries/`, run boundary-definition first in standalone work. If the current
+   Product-loop assignment is a different activity, report the missing prerequisite to the Product
+   Engineer so it can be assigned and integrated separately.
 3. **Load the reference.** Read the linked reference file for the detailed procedure, output format, and rules. If the
    reference file cannot be found, notify the user with the exact missing path and halt that phase until the file is
    available. Do not attempt to infer the procedure without the reference.
 4. **Follow the procedure.** Execute each step in the reference, producing the specified output artifact.
-5. **Hand off.** Use the handoff guidance in each reference to feed outputs into the next phase.
+5. **Hand off.** Use the handoff guidance in each reference to feed outputs into the next phase. In a
+   Product-loop run, checkpoint every activity using the
+   [facilitator handoff contract](../neo-product-requirements/references/product-checkpoint.md).
 6. **Handle multi-phase requests.** If the user's request maps to more than one phase, execute them in the order
-   defined in the Recommended Workflow, completing each phase's artifact before starting the next.
+   defined in the Recommended Workflow. In a Product-loop run, finish only the assigned activity on
+   its sub-branch. Return the checkpoint PR and let the Product Engineer assign the next activity on
+   a new branch, after integrating any prerequisite.
 
 ## Output Locations
 
-All systems analysis artifacts are written to `docs/design/`:
+Write new systems artifacts alongside the ledger in `docs/design/<topic>/`. Link relevant legacy
+artifacts from `docs/design/system-models/` or `docs/design/system-boundaries/` instead of moving them.
 
 | Artifact Type            | Location                                               |
 | ------------------------ | ------------------------------------------------------ |
-| System boundaries        | `docs/design/system-boundaries/`                       |
-| Stock-and-flow maps      | `docs/design/system-models/<topic>-stocks-flows.md`    |
-| Causal loop diagrams     | `docs/design/system-models/<topic>-causal-loops.md`    |
-| Delay analyses           | `docs/design/system-models/<topic>-delays.md`          |
-| Leverage point analyses  | `docs/design/system-models/<topic>-leverage-points.md` |
-| Upstream/downstream maps | `docs/design/system-models/<topic>-dependencies.md`    |
-| Archetype analyses       | `docs/design/system-models/<topic>-archetypes.md`      |
-| Intervention plans       | `docs/design/system-models/<topic>-intervention.md`    |
+| System boundaries        | `<topic>-boundary.md`         |
+| Stock-and-flow maps      | `<topic>-stocks-flows.md`     |
+| Causal loop diagrams     | `<topic>-causal-loops.md`     |
+| Delay analyses           | `<topic>-delays.md`           |
+| Leverage point analyses  | `<topic>-leverage-points.md`  |
+| Upstream/downstream maps | `<topic>-dependencies.md`     |
+| Archetype analyses       | `<topic>-archetypes.md`       |
+| Intervention plans       | `<topic>-intervention.md`     |
 
 ## Constraints
 

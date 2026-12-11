@@ -14,7 +14,7 @@
 
 Determine the journey boundaries:
 
-- **Who** is the user? (Reference a persona from `docs/design/personas/` if one exists, otherwise note the role)
+- **Who** is the user? (Reference a topic or shared persona if one exists, otherwise note the role)
 - **What** is the scenario or goal they are trying to accomplish?
 - **Where** does the journey start and end?
 
@@ -62,7 +62,7 @@ Summarize:
 
 ### 6. Save the Journey Map
 
-Write the journey map to `docs/design/journey-maps/<persona>-<scenario>.md`.
+Write the journey map to `docs/design/<topic>/journey-<persona>-<scenario>.md`.
 
 ## Output Format
 

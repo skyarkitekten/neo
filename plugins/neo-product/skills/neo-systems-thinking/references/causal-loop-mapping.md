@@ -111,7 +111,7 @@ Loops rarely operate in isolation. Map how they interact:
 
 ### 7. Save the Analysis
 
-Write to `docs/design/system-models/<topic>-causal-loops.md`.
+Write to `docs/design/<topic>/<topic>-causal-loops.md`.
 
 ## Output Format
 
