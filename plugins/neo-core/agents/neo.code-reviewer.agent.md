@@ -1,7 +1,7 @@
 ---
 name: Neo Code Reviewer
 description: Reviews a code change in this repo for correctness, style, and safety. The change may be feature/fix code or test code; review whichever the orchestrator assigns. Invoked by the orchestrator, not directly by the user. Reviews only; does not write or edit code.
-model: ["Claude Sonnet 5.5", "GPT 6.1 Sol"]
+model: ["Claude Sonnet 5.5", "GPT 6.2 Sol"]
 reasoningEffort: high
 tools: [read, search, execute]
 user-invocable: false

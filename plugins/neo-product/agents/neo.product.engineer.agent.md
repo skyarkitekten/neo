@@ -7,7 +7,7 @@ description: >-
   (feasibility/dynamics). Use when: evaluating a new feature end-to-end, running a full product discovery cycle,
   producing a PRD, coordinating business analysis across viability-desirability-feasibility, synthesizing insights
   across product strategy and system dynamics, or when the user says 'product engineer'.
-model: ["Claude Opus 5.5", "GPT 6 Astra"]
+model: ["Claude Opus 5.5", "GPT 6.2 Astra"]
 reasoningEffort: high
 tools:
   [
