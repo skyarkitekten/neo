@@ -28,7 +28,7 @@
       "name": "neo-product",
       "source": "plugins/neo-product",
       "description": "Upstream product-engineering crew \u2014 a Product Engineer coordinating parallel Product Researchers plus Product Coach (viability), Design Thinking (desirability), and Systems Thinking (feasibility) specialists, ending in a PRD, with lifecycle-logging hooks.",
-      "version": "3.0.1",
+      "version": "3.1.0",
       "author": {
         "name": "Chad Thomas"
       },
