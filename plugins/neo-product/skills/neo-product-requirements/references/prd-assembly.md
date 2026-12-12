@@ -37,8 +37,12 @@ Run this before presenting a PRD for stakeholder review:
 | Critical risks mitigated | Does every high-impact risk have a mitigation plan?                    |
 | Narrative compelling     | Would an executive read the narrative and feel compelled to fund this? |
 | No orphaned placeholders | Are all "[TBD]" items flagged as open questions?                       |
+| Reads without a lookup   | Can someone who was not in the session read it top to bottom?          |
+| No invented codes        | Are requirement numbers and P0/P1/P2 the only codes in the main text?  |
+| Acronyms spelled out     | Is every acronym spelled out on first use, or dropped?                 |
 
-Flag any failing checks in the Open Questions section.
+Flag any failing checks in the Open Questions section. The last three checks are the `neo-plain-language` skill's;
+fix those in the text rather than flagging them.
 
 ---
 

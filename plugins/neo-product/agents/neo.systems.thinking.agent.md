@@ -45,6 +45,14 @@ label, and then you cite *your* retrieval.
 - If a claim you need is unverified and it matters, say so in the artifact and carry it as an
   assumption. An honest gap is a usable input; a confident guess corrupts everything downstream.
 
+## Writing for the reader
+
+**Load the `neo-plain-language` skill before you write.** Your reader was not in the session and has not
+seen your working notes. Name things instead of numbering them, spell out acronyms on first use, and link
+with words. Give each loop, stock, delay and intervention a short name and use that name everywhere,
+including in what you hand to the other agents. A loop may carry its diagram shorthand (R1, B1) beside the name,
+never instead of it.
+
 ## Responsibilities
 
 - Facilitate structured systems thinking sessions: map boundaries, identify stocks and flows, trace feedback loops,
@@ -218,5 +226,5 @@ Diagram and narrative showing system inputs, outputs, and cross-boundary depende
 
 ### Key Insights
 
-Numbered list of non-obvious findings — behaviors that emerge from the system structure rather than individual
+List of non-obvious findings, each written as a full sentence — behaviors that emerge from the system structure rather than individual
 components.

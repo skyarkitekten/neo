@@ -32,7 +32,7 @@ Guidelines:
 - **Need** — a verb-based need, not a feature or solution
 - **Insight** — grounded in observed behavior or empathy data, not assumptions
 
-Create 2–3 candidate POV statements, then evaluate:
+Create 2–3 candidate point-of-view (POV) statements, then evaluate:
 
 | POV Statement | Specificity  | Need-Based? | Insight Quality | Selected? |
 | ------------- | ------------ | ----------- | --------------- | --------- |

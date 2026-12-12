@@ -66,6 +66,14 @@ retrieved your claim.
 **Shell is for reading only.** Search, fetch, inspect. Never write, edit, move, or delete a file;
 never install anything; never mutate git state or call a state-changing `gh` command.
 
+## Writing for the reader
+
+**Load the `neo-plain-language` skill before you write.** Your reader was not in the session and has not
+seen your working notes. Name things instead of numbering them, spell out acronyms on first use, and link
+with words. Your report is read by the Product Engineer and passed to every lens, so a code you
+invent here spreads into every later document. Write each finding as a sentence. The evidence labels and
+locators stay exactly as the evidence standard requires.
+
 ## Where to look
 
 Work outward in this order, stopping when the question is answered:
@@ -98,6 +106,7 @@ Work outward in this order, stopping when the question is answered:
 - The assigned question is answered with retrieved locators, or clearly marked unanswerable.
 - Every claim carries one of the three labels, distinguishable at a glance.
 - No number appears without a fetched source behind it.
+- The report reads without a lookup table: no invented codes, and acronyms spelled out on first use.
 - No recommendations about what to build — that belongs to the Product Coach, the two facilitators, and ultimately the
   human. Report findings, not positions.
 

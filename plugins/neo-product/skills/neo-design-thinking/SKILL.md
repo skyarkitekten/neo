@@ -95,6 +95,8 @@ saving each artifact before starting the next. Reference the prior artifact as i
 ## Shared Rules
 
 - Ground all findings in evidence — label assumptions explicitly
+- Write every artifact for a reader who was not in the session — load the `neo-plain-language` skill. Name
+  personas, ideas, concepts, tests and assumptions; do not refer to them by code or number
 - Produce one artifact per distinct subject — one file per persona, one file per journey (per user type and
   scenario), one file per service
 - All artifacts are living documents — update them as new evidence emerges

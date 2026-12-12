@@ -22,9 +22,9 @@ Cast a wide net. Consider everyone who:
 
 List all identified stakeholders:
 
-| #   | Stakeholder Group | Relationship to System                         | How They're Affected |
-| --- | ----------------- | ---------------------------------------------- | -------------------- |
-| 1   | _group name_      | _user / operator / sponsor / regulator / etc._ | _brief description_  |
+| Stakeholder Group | Relationship to System                         | How They're Affected |
+| ----------------- | ---------------------------------------------- | -------------------- |
+| _group name_      | _user / operator / sponsor / regulator / etc._ | _brief description_  |
 
 ### 2. Map Power and Interest
 
