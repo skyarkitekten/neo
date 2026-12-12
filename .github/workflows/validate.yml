@@ -30,3 +30,6 @@ jobs:
 
       - name: Validate Copilot plugins
         run: python3 scripts/validate-plugins.py
+
+      - name: Test version bumps
+        run: python3 -m unittest discover -s scripts/tests

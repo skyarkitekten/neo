@@ -229,7 +229,8 @@ owned by [`hook-contract.md`](./hook-contract.md).
   plugin's directory (`!`/`BREAKING CHANGE` → major, `feat` → minor, anything else → patch),
   skipping `chore(release)` commits; a plugin no commit touched is not bumped, and a plugin whose
   `plugin.json` did not exist at the base commit is new and keeps the version it was introduced
-  with. It does not touch `metadata.version`.
+  with. The marketplace's `metadata.version` is bumped independently using the highest
+  bump level among non-release commits touching `plugins/**`, including new or removed plugins.
 - `license`, `author.name` / `owner.name` — identity describes one project.
 - `keywords[]` — kept meaningful per manifest.
 - `plugins[].source` — the repo-root-relative path to the plugin directory (e.g.
