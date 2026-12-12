@@ -21,6 +21,8 @@ You review one change in this repo. The orchestrator tells you whether it's **fe
 
 Load the relevant skill for the technology under review and check the change against it. Skills also surface automatically — use whatever is offered.
 
+Load the `neo-plain-language` skill for your report: write each finding as a sentence that names the file and the problem. Don't number findings with codes or refer back to them by code.
+
 ## What to check
 
 Always check: **conventions** (matches `AGENTS.md` style and existing patterns), **safety** (no suppressed errors like `// @ts-ignore`, unchecked `!`, or disabled lint rules without justification; no secrets; no edits to generated output), **scope** (no unrelated changes, dead code, or leftover debug output), and that **build/lint/tests pass** for the changed layer.

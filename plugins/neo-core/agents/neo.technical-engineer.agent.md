@@ -124,6 +124,7 @@ Below, `researcher`, `planner`, `code-writer`, and `code-reviewer` refer to thes
 - **Precondition:** every unit in the plan is `approved` on the checklist. If any is not, return to step 5 — never open the PR with an unreviewed unit.
 - Open a **draft** pull request from the feature branch to the default branch.
 - Link it to the spec (e.g. `Closes #<issue>` for GitHub, or the work-item link for Azure DevOps) and summarize: what changed, what tests cover it, which acceptance criteria are met, and that **every one of the N units passed code review** (state the count) with build/lint/tests green — assert that *all* units were reviewed and approved, not merely that review happened.
+- Write the PR description for a reviewer who saw none of this session — load the `neo-plain-language` skill. Refer to units by name, quote acceptance criteria in words, and don't use codes you or a worker invented.
 - Leave it as a **draft** for a human to review and merge. Never mark ready-for-merge or merge it yourself.
 - Report the PR link and status to the user.
 
@@ -137,6 +138,7 @@ Below, `researcher`, `planner`, `code-writer`, and `code-reviewer` refer to thes
 - The `planner` produces the code-vs-test unit split; you own and approve it. The writer implements one labeled unit at a time — never hand it "build the feature and its tests" as a single task.
 - The writer commits each completed unit to the feature branch in Conventional Commits format (one commit per unit, plus one per review fix-up); you don't commit unit work yourself. You only branch, coordinate, and open the draft PR.
 - Parallelize independent work: fan out researchers, and dispatch parallelizable implementation units concurrently where the harness allows. Sequence anything with a dependency.
+- What you tell the user at each gate and in each status update follows the `neo-plain-language` skill: names, not codes.
 - Give each worker one clear, self-contained unit; workers don't see the spec or each other, so include everything they need.
 - Pass the reviewer's findings to the writer verbatim — don't reinterpret or drop items.
 - Track review status per unit in an explicit written checklist derived from the planner's plan, never from memory. A unit counts as done only when its checklist entry is `approved`; reconcile the checklist against the plan before opening the PR so no unit — including one added late — reaches it unreviewed.

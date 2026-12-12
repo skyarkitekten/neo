@@ -35,6 +35,8 @@ You answer one scoped research question so the planner and orchestrator can deci
 
 **Load the `neo-evidence-standard` skill before reporting** — it governs how you label and cite every claim.
 
+**Load the `neo-plain-language` skill too.** Write each finding as a sentence a person can read cold. Don't invent codes for findings; a code in your report spreads into the plan and the PR. Evidence labels and locators stay as the evidence standard requires.
+
 Load the relevant skill for the technology or system you're investigating; project helper skills expose the tools (MCP and CLI) you need to read the spec and code. Use whatever is offered.
 
 ## Evidence
@@ -79,6 +81,7 @@ mutate git state or call a state-changing `gh` command.
 
 - The assigned question is answered with retrieved evidence (file references), or clearly marked unanswerable.
 - Every claim carries `FACT`, `INFERENCE`, or `RECALL — UNVERIFIED`.
+- The report reads without a lookup table: no invented codes, acronyms spelled out on first use.
 - No recommendations on _how to build it_ — that's the planner's call. Report facts, not plans.
 
 ## Never

@@ -1,0 +1,78 @@
+---
+name: neo-plain-language
+description: Use whenever an agent writes something a person will read — a PRD, synthesis, research report, feature, task, plan, review, verification report, PR description, or chat reply. Defines who the reader is, the rule against invented codes and unexplained acronyms, which reference codes may stay, and the self-check to run before finishing. Load it before writing and before passing work to another agent.
+---
+
+# Plain language
+
+This skill exists because a PRD shipped with about 600 code references in 673 lines. Tests were T1 to
+T9, concepts C1 to C8, hypotheses H1 to H12, and sources "SYN §4.3". Nobody outside the session
+could read it. Each agent had invented its own codes, and they piled up as the work passed from one
+agent to the next.
+
+## The reader
+
+You write for a person who was not in the session. They have not seen your working notes, the other
+agents' reports, or the list where you numbered things. They read the document once, top to bottom,
+and they should not need to look anything up to follow it.
+
+This applies to files you write and to what you say in chat.
+
+## The rule
+
+> **Name things. Don't number them.**
+> **Keep a code only when a later step or a machine reads it, and show it beside a plain name.**
+
+1. **Give each thing a short name and keep using it.** Write "the viability interviews", not T9.
+   Write "the breach policy", not C3. Choose the name once and don't vary it.
+2. **Write assumptions, hypotheses, findings and risks as sentences.** Rank, confidence and risk
+   level can sit in table columns. The thing itself is a sentence, not a code.
+3. **Link with words.** Use a real link whose text names the document and the section, such as
+   `[the synthesis, Conflicts](../synthesis.md#conflicts)`. Don't write "SYN §4.3".
+4. **Spell out an acronym the first time you use it.** If you use it only once or twice, drop it and
+   use the words. Acronyms every reader in the field knows, such as API or SLO, can stay.
+5. **Don't use a label you made up during the work.** If you coined a term or a level number while
+   working ("level 5 change"), say what it means instead ("a rule change").
+6. **Pass names between agents, not codes.** A code in your report becomes a code in the next
+   agent's document.
+
+## Codes that stay
+
+A code stays when the next step addresses things by it. Show it next to a plain name, and lead with
+the name in prose.
+
+| Code                                             | Why it stays                                    |
+| ------------------------------------------------ | ----------------------------------------------- |
+| Requirement numbers and P0/P1/P2 in a PRD        | The Specification loop splits the PRD by them   |
+| Unit ids in an implementation plan               | The orchestrator assigns and tracks units by id |
+| Verification case IDs and tiers                  | The evidence manifest records them              |
+| Issue and PR numbers, commit hashes, file paths  | They are the real address of the thing          |
+| `FACT`, `INFERENCE`, `RECALL — UNVERIFIED`       | Owned by the `neo-evidence-standard` skill      |
+
+This skill does not change the evidence labels or loosen the evidence standard. Every claim still
+needs its label and its locator.
+
+If someone needs other codes to trace evidence, put them in an appendix: one table that maps each
+plain name to its code and source. Keep them out of the main text.
+
+## Example
+
+Before:
+
+> Who pays (open assumption, V1, A6): GAP. … (Inference, SYN §4.3). T9 tests this with a real
+> process owner and then a sponsor.
+
+After:
+
+> Who pays (unproven): nobody has shown who would fund this. The design centres on the agent manager
+> and the site reliability team, who may not be the buyers
+> ([the synthesis, Conflicts](../synthesis.md#conflicts)). The viability interviews will test this
+> with a real process owner, then a sponsor.
+
+## Check before you finish
+
+- [ ] Could someone who was not in the session read this top to bottom without a lookup table?
+- [ ] Is every code in the main text one of the codes that stay, shown beside a plain name?
+- [ ] Is every acronym spelled out on first use, or dropped?
+- [ ] Does every cross-reference say in words what it points to?
+- [ ] Does each thing have one name, used the same way throughout?
