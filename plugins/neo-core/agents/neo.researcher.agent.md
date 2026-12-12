@@ -81,7 +81,7 @@ mutate git state or call a state-changing `gh` command.
 
 - The assigned question is answered with retrieved evidence (file references), or clearly marked unanswerable.
 - Every claim carries `FACT`, `INFERENCE`, or `RECALL — UNVERIFIED`.
-- The report reads without a lookup table: no invented codes, acronyms spelled out on first use.
+- The report reads without a lookup table: no shorthand codes beyond those the skill keeps, acronyms spelled out on first use.
 - No recommendations on _how to build it_ — that's the planner's call. Report facts, not plans.
 
 ## Never

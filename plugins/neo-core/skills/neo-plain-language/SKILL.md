@@ -1,6 +1,6 @@
 ---
 name: neo-plain-language
-description: Use whenever an agent writes something a person will read — a PRD, synthesis, research report, feature, task, plan, review, verification report, PR description, or chat reply. Defines who the reader is, the rule against invented codes and unexplained acronyms, which reference codes may stay, and the self-check to run before finishing. Load it before writing and before passing work to another agent.
+description: Use whenever an agent writes something a person will read — a PRD, synthesis, research report, feature, task, plan, review, verification report, PR description, or chat reply. Defines who the reader is, the rule against shorthand codes and unexplained acronyms, which reference codes may stay, and the self-check to run before finishing. Load it before writing and before passing work to another agent.
 ---
 
 # Plain language
@@ -31,15 +31,16 @@ This applies to files you write and to what you say in chat.
    `[the synthesis, Conflicts](../synthesis.md#conflicts)`. Don't write "SYN §4.3".
 4. **Spell out an acronym the first time you use it.** If you use it only once or twice, drop it and
    use the words. Acronyms every reader in the field knows, such as API or SLO, can stay.
-5. **Don't use a label you made up during the work.** If you coined a term or a level number while
-   working ("level 5 change"), say what it means instead ("a rule change").
+5. **Replace shorthand wherever it came from.** It doesn't matter who made the code: you, another
+   agent, or a source note that calls a finding OBS-1. If the reader doesn't need it, use words. A
+   level number coined during the work ("level 5 change") becomes what it means ("a rule change").
 6. **Pass names between agents, not codes.** A code in your report becomes a code in the next
    agent's document.
 
 ## Codes that stay
 
-A code stays when the next step addresses things by it. Show it next to a plain name, and lead with
-the name in prose.
+The test is what the code is for, not who made it. A code stays when a later step, a machine or a
+person looking something up needs it. Show it next to a plain name, and lead with the name in prose.
 
 | Code                                             | Why it stays                                    |
 | ------------------------------------------------ | ----------------------------------------------- |
@@ -48,11 +49,18 @@ the name in prose.
 | Verification case IDs, tiers, criterion numbers  | The evidence manifest records them              |
 | Diagram shorthand, such as R1 and B1 for loops   | A diagram label has no room for the full name   |
 | Issue and PR numbers, commit hashes, file paths  | They are the real address of the thing          |
+| A source's own identifier, if needed to find it  | Give it once, beside a description              |
 | `FACT`, `INFERENCE`, `RECALL — UNVERIFIED`       | Owned by the `neo-evidence-standard` skill      |
 
-This skill does not change the evidence labels or loosen the evidence standard. Every claim still
-needs its label and its locator. When you rewrite a sentence to remove a code, the label and the
-locator stay.
+For a source's own identifier, write "the Harbour Street cafe (C2 in the survey)" or "the contract
+clause on hours (clause 7.2)". After that, use the description.
+
+This skill does not change the evidence labels or loosen the evidence standard. Every claim keeps
+its label and what the label requires: a locator for `FACT`, the facts it rests on for `INFERENCE`,
+the caveat for `RECALL — UNVERIFIED`. When you rewrite a sentence to remove a code, those stay.
+
+Calling something an assumption says how sure the team is. It is not an evidence label and does not
+replace one.
 
 Ordinary numbers are not codes. Numbered steps, scores, counts and ranks are fine.
 
@@ -63,23 +71,25 @@ plain name to its code and source. Keep them out of the main text.
 
 Before:
 
-> Who pays (open assumption, V1, A6): GAP. … (Inference, SYN §4.3). T9 tests this with a real
-> process owner and then a sponsor.
+> V1 (A6): GAP. No buyer identified. C2 targets SRE, not budget owners (INFERENCE from F3, F7; SYN
+> §4.3). T9 tests with a process owner, then a sponsor.
 
 After:
 
-> Who pays (an open assumption): nobody has shown who would fund this. `INFERENCE`: the design
-> centres on the agent manager and the site reliability team, who may not be the buyers
-> ([the synthesis, Conflicts](../synthesis.md#conflicts)). The viability interviews will test this
-> with a real process owner, then a sponsor.
+> Who pays is an open assumption: no buyer has been identified. `INFERENCE`: the containment record
+> is aimed at the site reliability team, not at the people who hold the budget. This rests on the
+> interview finding and the pricing finding in
+> [the synthesis, Conflicts](../synthesis.md#conflicts). The viability interviews will test it with
+> a process owner, then a sponsor.
 
-The invented codes are gone. The evidence label and the link to the source are still there.
+The claim is the same. The shorthand is gone. The evidence label, the facts it rests on and the link
+to the source are still there.
 
 ## Check before you finish
 
 - [ ] Could someone who was not in the session read this top to bottom without a lookup table?
 - [ ] Is every code in the main text one of the codes that stay, shown beside a plain name?
-- [ ] Does every claim still carry its evidence label and locator?
+- [ ] Does every claim still carry its evidence label and what that label requires?
 - [ ] Is every acronym spelled out on first use, or dropped?
 - [ ] Does every cross-reference say in words what it points to?
 - [ ] Does each thing have one name, used the same way throughout?

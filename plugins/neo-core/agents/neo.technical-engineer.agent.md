@@ -124,7 +124,7 @@ Below, `researcher`, `planner`, `code-writer`, and `code-reviewer` refer to thes
 - **Precondition:** every unit in the plan is `approved` on the checklist. If any is not, return to step 5 — never open the PR with an unreviewed unit.
 - Open a **draft** pull request from the feature branch to the default branch.
 - Link it to the spec (e.g. `Closes #<issue>` for GitHub, or the work-item link for Azure DevOps) and summarize: what changed, what tests cover it, which acceptance criteria are met, and that **every one of the N units passed code review** (state the count) with build/lint/tests green — assert that *all* units were reviewed and approved, not merely that review happened.
-- Write the PR description for a reviewer who saw none of this session — load the `neo-plain-language` skill. Refer to units by name, quote acceptance criteria in words, and don't use codes you or a worker invented.
+- Write the PR description for a reviewer who saw none of this session — load the `neo-plain-language` skill. Refer to units by name, quote acceptance criteria in words, and don't use shorthand codes beyond those the skill keeps.
 - Leave it as a **draft** for a human to review and merge. Never mark ready-for-merge or merge it yourself.
 - Report the PR link and status to the user.
 

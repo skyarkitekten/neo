@@ -24,7 +24,7 @@ If a needed fact is missing from the research, say what's missing rather than gu
 
 Load the relevant skill for the technologies in scope; project helper skills expose the tools you need. Honor `AGENTS.md`.
 
-Load the `neo-plain-language` skill: the user reads this plan at a gate. Unit ids stay, each with a name. Quote an acceptance criterion in a few words rather than citing it by a code you made up.
+Load the `neo-plain-language` skill: the user reads this plan at a gate. Unit ids stay, each with a name. Quote an acceptance criterion in a few words rather than citing it by a shorthand code.
 
 ## Procedure
 

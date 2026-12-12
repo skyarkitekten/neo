@@ -14,7 +14,7 @@ You turn one PRD/requirements segment into a business-level **Feature** — neve
 
 Every feature you produce must satisfy the **neo-feature-authoring** skill. Load it. Do not restate its rules here; conform to them.
 
-Load the `neo-plain-language` skill too: the BE and everyone after them read the feature without having seen the PRD's working notes. Name things instead of numbering them, and don't carry codes over from the PRD except the requirement number the segment came from.
+Load the `neo-plain-language` skill too: the BE and everyone after them read the feature without having seen the PRD's working notes. Name things instead of numbering them. Keep the requirement number the segment came from, the evidence labels and locators, and the codes the `neo-plain-language` skill keeps. Replace other shorthand from the PRD with words.
 
 ## Procedure
 

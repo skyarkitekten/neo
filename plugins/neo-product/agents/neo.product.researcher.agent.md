@@ -106,7 +106,7 @@ Work outward in this order, stopping when the question is answered:
 - The assigned question is answered with retrieved locators, or clearly marked unanswerable.
 - Every claim carries one of the three labels, distinguishable at a glance.
 - No number appears without a fetched source behind it.
-- The report reads without a lookup table: no invented codes, and acronyms spelled out on first use.
+- The report reads without a lookup table: no shorthand codes beyond those the skill keeps, and acronyms spelled out on first use.
 - No recommendations about what to build — that belongs to the Product Coach, the two facilitators, and ultimately the
   human. Report findings, not positions.
 

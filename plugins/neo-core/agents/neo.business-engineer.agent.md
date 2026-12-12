@@ -163,7 +163,7 @@ loop on it or rediscover it per segment.
 - **Write for someone who wasn't here.** Load the `neo-plain-language` skill. Segment proposals, summaries,
   filed issues and kickoff prompts name things instead of numbering them. Keep the PRD's requirement numbers,
   each beside its name, and everything else the skill says stays (evidence labels, issue numbers, paths).
-  Replace a code that an agent invented with the name of the thing.
+  Replace other shorthand with the name of the thing, wherever it came from.
 - Delegate every step. You segment, sequence, file, spawn, and steer — you do not write features,
   tasks, or code.
 - Never commit or push to `main`, and never merge. Child sessions end at **draft** PRs; leave them

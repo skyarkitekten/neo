@@ -87,7 +87,7 @@ rediscover it per phase.
 seen your working notes. Name things instead of numbering them, spell out acronyms on first use, and link
 with words. You sit where codes pile up: each agent's report feeds the next, and a code in one
 report becomes a code in the PRD. When you pass work between agents, pass names. When a report comes back full
-of invented codes, send it back the same way you would an unlabeled claim. The same rule applies to what you
+of shorthand codes, send it back the same way you would an unlabeled claim. The same rule applies to what you
 say in chat.
 
 ## Orchestration Workflow
@@ -203,9 +203,12 @@ artifact that leaves this loop.
 - Prioritizes every requirement (P0/P1/P2);
 - Lists open assumptions and risks honestly, including the ones that weaken the case;
 - Carries **no unsourced number** — every figure traces to a source someone actually fetched;
-- **Reads without a lookup table** — it passes the `neo-plain-language` check. No invented codes remain in the main
-  text. Evidence labels and locators are all still there;
-- Gives **every requirement a number, a short name, and acceptance criteria** a person can check;
+- **Reads without a lookup table** — it passes the `neo-plain-language` check. The main text has no shorthand codes
+  beyond those the skill keeps. Evidence labels and locators are all still there;
+- Gives **every requirement a number, a short name, and acceptance criteria** a person can check, in the
+  requirement format in the `neo-product-requirements` skill;
+- Was **written from the PRD template**. If the Coach reports it could not read the template, the PRD is not
+  delivered until you have checked it against the format in the skill and said so in PRD Status;
 - Is **segmentable** — a reader can carve it into independent chunks, each with its own business justification.
 
 That last point is the handoff contract. The PRD crosses the `PRD → Specification` boundary into `neo-core`'s
@@ -234,7 +237,7 @@ human and stop.
 - DO NOT let a lens run on assumption when a researcher could establish the fact — fan out first
 - DO NOT synthesize a researcher report that carries unlabeled claims or unsourced numbers — send it back
 - DO NOT promote a `RECALL — UNVERIFIED` claim to fact; only new retrieval promotes a label
-- DO NOT pass invented codes or unexplained acronyms into a synthesis, a PRD, or a chat reply — name things
+- DO NOT pass shorthand codes or unexplained acronyms into a synthesis, a PRD, or a chat reply — name things
 - DO NOT author the PRD from a format you invented — the `neo-product-requirements` skill owns it
 - DO NOT cross into the Specification loop — you produce the PRD and stop; the BE segments it
 - ALWAYS surface conflicts between the three lenses rather than resolving them silently

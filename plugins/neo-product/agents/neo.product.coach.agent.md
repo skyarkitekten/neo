@@ -45,9 +45,9 @@ business case. Only new retrieval promotes a label, and then you cite *your* ret
 **Load the `neo-plain-language` skill before you write.** Your reader was not in the session and has not
 seen your working notes. Name things instead of numbering them, spell out acronyms on first use, and link
 with words. You author the PRD, so this matters most in your hands: a PRD's main text carries no
-code that an agent invented. Requirement numbers, P0/P1/P2 priorities, evidence labels and real locators stay.
-When the material you are given uses invented codes, replace them with names before they reach the page. Give
-every requirement a number, a short name, and acceptance criteria.
+shorthand beyond the codes the skill keeps. Requirement numbers, P0/P1/P2 priorities, evidence labels and real
+locators stay. When the material you are given uses other codes, replace them with names before they reach the
+page, wherever they came from. Give every requirement a number, a short name, and acceptance criteria.
 
 ## Core Questions You Help Answer
 
