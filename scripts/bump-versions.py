@@ -8,7 +8,8 @@ that directory (skipping `chore(release)` commits) and bumps the plugin's
 plugin.json and its plugins[] entry in .github/plugin/marketplace.json:
   `type!:` or a `BREAKING CHANGE` footer -> major, `feat` -> minor, anything else -> patch.
 A plugin whose plugin.json doesn't exist at <base-rev> is new and keeps its declared version.
-Prints one `<plugin> <old> -> <new>` line per bump; prints nothing if none.
+The marketplace version bumps by the highest level of any change under plugins/.
+Prints one `<name> <old> -> <new>` line per bump; prints nothing if none.
 """
 import json
 import re
@@ -64,7 +65,6 @@ def main():
     if set(base) == {"0"}:  # new branch / first push: nothing to diff against
         return
     market = json.loads(MARKETPLACE.read_text())
-    changed = False
     for entry in market["plugins"]:
         plugin_dir = entry["source"]
         if not existed_at(base, f"{plugin_dir}/plugin.json"):
@@ -77,9 +77,13 @@ def main():
         old, new = data["version"], bump(data["version"], rank)
         data["version"] = entry["version"] = new
         write(manifest, data)
-        changed = True
         print(f"{entry['name']} {old} -> {new}")
-    if changed:
+    rank = level(base, head, "plugins")
+    if rank:
+        old = market["metadata"]["version"]
+        new = bump(old, rank)
+        market["metadata"]["version"] = new
+        print(f"{market['name']} {old} -> {new}")
         write(MARKETPLACE, market)
 
 
