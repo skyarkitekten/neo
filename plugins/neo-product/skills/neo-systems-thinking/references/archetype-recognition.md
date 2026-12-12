@@ -200,7 +200,7 @@ Use the archetype's known leverage points as starting hypotheses for
 
 ### 6. Save the Analysis
 
-Write to `docs/design/system-models/<topic>-archetypes.md`.
+Write to `docs/design/<topic>/<topic>-archetypes.md`.
 
 ## Output Format
 

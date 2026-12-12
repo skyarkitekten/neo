@@ -15,7 +15,7 @@
 Determine boundaries:
 
 - **Which service or process** is being blueprinted?
-- **Which user journey** does it support? (Reference `docs/design/journey-maps/` if available)
+- **Which user journey** does it support? (Check the topic ledger and folder before legacy `docs/design/journey-maps/`)
 - **Start and end points** of the blueprint
 
 ### 2. Identify the Layers
@@ -79,7 +79,7 @@ Identify:
 
 ### 7. Save the Blueprint
 
-Write to `docs/design/service-blueprints/<service>.md`.
+Write to `docs/design/<topic>/blueprint-<service>.md`.
 
 ## Output Format
 

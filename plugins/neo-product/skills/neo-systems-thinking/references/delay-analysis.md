@@ -79,7 +79,7 @@ For each significant delay, propose intermediate signals that provide earlier vi
 
 ### 7. Save the Analysis
 
-Write to `docs/design/system-models/<topic>-delays.md`.
+Write to `docs/design/<topic>/<topic>-delays.md`.
 
 ## Output Format
 

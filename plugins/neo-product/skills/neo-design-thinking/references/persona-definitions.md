@@ -14,8 +14,8 @@
 
 Before creating a persona, collect evidence:
 
-- Check `docs/design/personas/` for existing personas — update rather than duplicate
-- Check `docs/design/empathy-maps/` for empathy research
+- Check topic personas and shared personas in `docs/design/personas/` — link rather than duplicate
+- Check topic empathy research first, then legacy `docs/design/empathy-maps/`
 - Search for any stakeholder analysis or user research in `docs/design/`
 - Ask the user what they know about this stakeholder group
 
@@ -61,7 +61,7 @@ Not all personas are equal. Classify each as:
 
 ### 5. Save the Persona
 
-Write each persona to `docs/design/personas/<name>.md`.
+Write each new topic persona to `docs/design/<topic>/persona-<name>.md`.
 
 ## Output Format
 
@@ -79,4 +79,4 @@ Each persona document should contain:
 - Use realistic but fictional names — never use real people's names
 - Keep personas concise — a persona that nobody reads is useless
 - Revisit and update personas as new empathy data emerges
-- One file per persona in `docs/design/personas/`
+- One file per persona; reuse shared personas where applicable

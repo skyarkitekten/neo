@@ -49,6 +49,32 @@ and once at the end, where you **accept the PRD**. That acceptance is
 [Boundary 0](../concepts/process-flow.md#boundary-0--product--specification) — the PRD is the
 artifact that crosses it, and it's what you segment in step 1.
 
+For discovery that spans sessions, work on a **parent feature branch** owned by the Product Engineer.
+Optionally open a draft PR for the parent branch to make progress visible. Look in
+`docs/design/<topic>/<topic>-ledger.md` for current status, decisions, open questions, and the next
+action. Each phase gate is a checkpoint. Each completed Design Thinking or Systems Thinking activity
+produces a separate checkpoint PR targeting the **parent feature branch**, not `main`. Review and
+merge those PRs there; the Product Engineer integrates their handoffs into the parent ledger. A
+checkpoint awaiting review stays pending, even if the facilitation activity itself is complete.
+
+On desktop, the Product Engineer can start each facilitator in its own worktree. In bare Copilot CLI,
+use a separate worktree checked out on a new sub-branch from the pushed parent, start the facilitator
+there with the topic, parent branch, checkpoint ID, and assigned activity, then pass the checkpoint PR
+URL back to the Product Engineer. Different people can run different activity branches without
+editing the parent ledger. If Copilot asks to read activity references from a plugin installed
+outside the worktree, grant access to those plugin files so the facilitator can follow the
+checkpoint procedure.
+
+After a phase gate or completed facilitation activity, start a fresh Product Engineer session **on
+the parent feature branch** at its latest checkpoint, not a worktree based on `main`. For example:
+
+> Resume `<topic>` from `docs/design/<topic>/<topic>-ledger.md` on `<parent-feature-branch>`.
+> Read the ledger first. Tell me the current status, open or deferred questions, and next action
+> before continuing. Don't re-ask settled questions.
+
+The PRD stays a draft until every standing ledger requirement is addressed in the PRD or explicitly
+waived by a human.
+
 The loop is **upstream of**, not a replacement for, `feature-agent` and `task-planner`. It answers
 *what should exist, and why*; the Specification loop answers *what to build*.
 
