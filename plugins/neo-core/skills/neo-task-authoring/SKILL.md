@@ -14,6 +14,8 @@ A task is the spec-level unit of work. It derives from exactly one signed-off fe
 - **What** — the technical change, in enough detail that a Coder needs no further business input.
 - **Validation criteria** — the machine-checkable proof the task is complete. Authored now, at task creation. See below.
 
+Write every field in plain language — load the `neo-plain-language` skill. Name things instead of numbering them, and spell out acronyms on first use. Issue numbers and file paths are real addresses and stay.
+
 Do not author steps or commits here. A task is broken into steps inside the Coding loop; each step becomes one commit. Decomposition stops at the task.
 
 ## Validation criteria — the rules

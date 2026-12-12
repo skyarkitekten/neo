@@ -50,19 +50,23 @@ background processes).
 
 #### Format C: Requirements Table
 
-| ID      | Requirement                     | Rationale            | Priority              |
-| ------- | ------------------------------- | -------------------- | --------------------- |
-| REQ-001 | The system shall _[capability]_ | _why this is needed_ | Must / Should / Could |
+| ID      | Name         | Requirement                     | Rationale            | Priority              |
+| ------- | ------------ | ------------------------------- | -------------------- | --------------------- |
+| REQ-001 | _short name_ | The system shall _[capability]_ | _why this is needed_ | Must / Should / Could |
 
-Best for: compliance-driven or contract-driven work where traceability to regulations or SLAs is required.
+Best for: compliance-driven or contract-driven work where traceability to regulations or service-level agreements
+is required. This is the one format that keeps an ID, because an outside document refers to it.
 
 ---
 
 For each requirement (regardless of format), provide:
 
-| ID     | Requirement                                  | Priority              | Persona / Context                   | Evidence                                             |
-| ------ | -------------------------------------------- | --------------------- | ----------------------------------- | ---------------------------------------------------- |
-| US-001 | _story, job story, or requirement statement_ | Must / Should / Could | _persona ref or triggering context_ | _empathy map, interview, journey map, or assumption_ |
+| Name         | Requirement                                  | Priority              | Persona / Context                   | Evidence                                             |
+| ------------ | -------------------------------------------- | --------------------- | ----------------------------------- | ---------------------------------------------------- |
+| _short name_ | _story, job story, or requirement statement_ | Must / Should / Could | _persona ref or triggering context_ | _empathy map, interview, journey map, or assumption_ |
+
+Give each story a short name ("Submit a request", "Reset a password") and refer to it by that name everywhere.
+Do not give stories codes such as US-001; see the `neo-plain-language` skill.
 
 **Priority definitions:**
 
@@ -75,7 +79,7 @@ For each requirement (regardless of format), provide:
 Every story needs acceptance criteria. Use the Given/When/Then format:
 
 ```
-Story: US-001
+Story: Submit a request
 Given [precondition]
 When [action]
 Then [expected result]
@@ -87,19 +91,19 @@ Each story should have 2–5 acceptance criteria covering:
 - At least one edge case or error condition
 - Any business rules or validation constraints
 
-| Story ID | Criterion                                   | Type       |
-| -------- | ------------------------------------------- | ---------- |
-| US-001   | Given X, When Y, Then Z                     | Happy path |
-| US-001   | Given X, When invalid Y, Then error message | Error case |
+| Story            | Criterion                                   | Type       |
+| ---------------- | ------------------------------------------- | ---------- |
+| Submit a request | Given X, When Y, Then Z                     | Happy path |
+| Submit a request | Given X, When invalid Y, Then error message | Error case |
 
 ### 5. Identify Story Dependencies
 
 Map which stories depend on others:
 
 ```
-US-001 → US-003 (US-003 requires US-001 to be complete)
-US-002 → (independent)
-US-004 → US-001, US-002 (requires both)
+Log in → Submit a request (submitting requires logging in to be complete)
+View history → (independent)
+Approve a request → Log in, Submit a request (requires both)
 ```
 
 This informs implementation sequencing.

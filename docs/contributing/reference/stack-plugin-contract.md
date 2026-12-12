@@ -106,6 +106,7 @@ same route that repo gets its `AGENTS.md`.
 | `feature-agent` | `neo-core` | |
 | `task-planner` | `neo-core` | |
 | `neo-evidence-standard` skill | `neo-core` | Duplicated into `neo-product` and `neo-verification` — a plugin cannot reference files outside its own directory |
+| `neo-plain-language` skill | `neo-core` | Duplicated into `neo-product` and `neo-verification`, for the same reason |
 | `neo-feature-authoring` skill | `neo-core` | |
 | `neo-task-authoring` skill | `neo-core` | |
 | `product.engineer` (orchestrator) | `neo-product` | Entry point for the Product loop |
@@ -117,11 +118,13 @@ same route that repo gets its `AGENTS.md`.
 | `neo-design-thinking` skill | `neo-product` | |
 | `neo-systems-thinking` skill | `neo-product` | |
 | `neo-evidence-standard` skill | `neo-product` | Copy of `neo-core`'s; keep every copy in step |
+| `neo-plain-language` skill | `neo-product` | Copy of `neo-core`'s; keep every copy in step |
 | `verification-loop` (orchestrator) | `neo-verification` | Entry point for the Verification loop; standalone, not yet handed work by `neo-core` |
 | `validator` | `neo-verification` | Independent, read-only falsification; delegated to only by `verification-loop` |
 | `neo-verification-template` skill | `neo-verification` | Owns the verification plan and case matrix |
 | `neo-evidence-manifest` skill | `neo-verification` | Owns the proof rule, risk tiers, and evidence manifest |
 | `neo-evidence-standard` skill | `neo-verification` | Copy of `neo-core`'s; keep every copy in step |
+| `neo-plain-language` skill | `neo-verification` | Copy of `neo-core`'s; keep every copy in step |
 | `guard-locked-checks.{sh,ps1}` | `neo-verification` | Opt-in `preToolUse` lock guard, shipped unregistered |
 | Lifecycle hooks + `log-event.{sh,ps1}` | `neo-core`, `neo-product`, `neo-verification` | Duplicated, not shared — a plugin cannot reference files outside its own directory |
 | `enforce-guardrails.{sh,ps1}` | `neo-core`, `neo-product` | Opt-in `preToolUse` guardrail scripts, shipped unregistered; duplicated like the logger |

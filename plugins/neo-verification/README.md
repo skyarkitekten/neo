@@ -28,6 +28,8 @@ that, together with an independent agent that tries to falsify the change.
   - `neo-evidence-standard`: the rule that every claim needs retrieved evidence, and the `FACT`,
     `INFERENCE` and `RECALL` labels. It's duplicated from `neo-core`, because a plugin can't use
     files outside its own folder.
+  - `neo-plain-language`: the writing rule for reports a person reads. Cases are named, and IDs and
+    tiers are shown beside a plain name. Also duplicated from `neo-core`.
 - **Hooks** (`hooks/hooks.json`, v1 schema):
   - **Logging** through `hooks/scripts/log-event.{sh,ps1}`. A logging failure never blocks a tool
     call. This is the only thing the manifest registers. If `neo-core` is installed too, each event
