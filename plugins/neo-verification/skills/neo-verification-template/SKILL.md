@@ -42,7 +42,7 @@ Anything that needs a live environment that is not available is `Blocked`, not `
 ## Workflow
 
 1. **Pin the source.** Record the commit SHA, branch, and any local modifications before running anything. A plan without a SHA is not auditable.
-2. **Trace requirements to checks.** For each acceptance criterion in the spec or task, write one or more cases. Every case has an ID and traces to one criterion. Every criterion has at least one case.
+2. **Trace requirements to checks.** For each acceptance criterion in the spec or task, write one or more cases. Every case has an ID, a short plain name, and traces to one criterion. Every criterion has at least one case.
 3. **Choose the layer per case.** Use the table above. Prefer the lowest layer that can prove the property.
 4. **Write the expected result as an observable outcome.** Status codes, returned values, row states, exit codes, emitted documents. Not "works correctly" and not "looks right".
 5. **Write the automated command blocks.** Each block is runnable as written, records its exit code immediately, and states the expected output. For filtered test runs, require a minimum selected-test count so an empty filter cannot pass silently.
@@ -63,13 +63,14 @@ A skipped test is not a pass. A nonzero exit code is not cleared by a later succ
 
 ## Case matrix format
 
-| ID | Procedure / Proof | Expected Result | Result |
-|---|---|---|---|
-| A01 | <command or procedure, with the criterion it proves> | <observable outcome> | Not Run |
+| ID | Case | Procedure / Proof | Expected Result | Result |
+|---|---|---|---|---|
+| A01 | <short plain name> | <command or procedure, with the criterion it proves> | <observable outcome> | Not Run |
 
 Rules:
 
 - IDs are stable across revisions. Retire a case by marking it removed, not by renumbering.
+- Every case has a short plain name. The ID is for the record and for tools. When you report to a person, lead with the name and keep the ID beside it ("Replay is idempotent (A09) failed"), following the `neo-plain-language` skill.
 - Expected results name the exact status, value, state, or artifact. Include negative cases (invalid input, unauthorized caller, stale version, tampered data) alongside positive ones.
 - Each criterion needs at least one negative or boundary case, not just the happy path.
 
@@ -138,9 +139,9 @@ Agent configuration is code and gets the same treatment:
 <command block with $LASTEXITCODE and expected output>
 
 ## Case matrix
-| ID | Procedure / Proof | Expected Result | Result |
-|---|---|---|---|
-| A01 | ... | ... | Not Run |
+| ID | Case | Procedure / Proof | Expected Result | Result |
+|---|---|---|---|---|
+| A01 | ... | ... | ... | Not Run |
 
 ## Live procedure (only if a live proof is required)
 - Prerequisite checklist. Missing prerequisite => Blocked.
@@ -165,7 +166,7 @@ Agent configuration is code and gets the same treatment:
 
 - [ ] Source SHA and spec revision pinned.
 - [ ] Every acceptance criterion traces to at least one case.
-- [ ] Every case has an observable expected result and a stable ID.
+- [ ] Every case has an observable expected result, a stable ID, and a short plain name.
 - [ ] Negative and boundary cases exist for every criterion.
 - [ ] Every automated block records its exit code and requires a minimum selected-test count.
 - [ ] Live steps list prerequisites; absent prerequisites are marked `Blocked`.

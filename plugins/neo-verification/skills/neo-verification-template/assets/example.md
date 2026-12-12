@@ -126,18 +126,18 @@ Reference broader runtime348 cases. Do not combine namespace and class filters e
 
 ## Case Matrix
 
-| ID | Procedure / Proof | Expected Result | Result |
-|---|---|---|---|
-| A01 | Run the build and golden harness above. | No introduced build failures; both serialization directions and worker checks green; Description compatibility retained. | Not Run |
-| A02 | Run package boundary cases: empty input, malformed JSON, duplicate IDs, bool/float ordinals, omitted/reordered/added output steps, unknown annotation references and extra confidence fields. | Safe explicit validation/InsufficientInput; no invented replacement, no partial output or self-score. Cooking text such as score dough is accepted. | Not Run |
-| A03 | Run agent host/configuration/stream cases. | Strict schema/store=false; caller tools/options stripped; complete output validated before emission; timeouts/cancellation clean resources; no fallback. | Not Run |
-| A04 | Inspect common workflow binding cases in the golden harness. | Description and Instructions consume the same original snapshot independently; fan-in precedes exactly one shared assessment call; wrong agent/version/profile rejected. | Not Run |
-| A05 | Run rubric/assessment unit cases. | All-high=1, all-low=0, mixed=0.625; exact four criteria/rationale/references; unavailable means null overall, not zero or partial reweight. | Not Run |
-| A06 | Run handoff API success/unavailable/failure cases. | Separate captured original/proposed/annotations, versions/provenance/digests/attempts; Ready proposal may coexist with Unavailable assessment and Incomplete run. | Not Run |
-| A07 | Run same-working-Draft edit and superseding-version cases. | isSourceCurrent=false when version or actual content digest differs; captured source text remains unchanged. | Not Run |
-| A08 | Run tampered-source/unknown references/status mismatch cases. | StoredDataInvalid or explicit invalid assessment, never trusted Ready/confidence from corrupt data. | Not Run |
-| A09 | Run auth/tenant/replay cases. | 401/403/404 as applicable; no cross-tenant content; repeated completion/replay does not duplicate or overwrite history. | Not Run |
-| A10 | Check pending/failed parent cases. | No independently delivered preterminal proposal; explicit Pending/RunFailed/failure details without older-success substitution. | Not Run |
+| ID | Case | Procedure / Proof | Expected Result | Result |
+|---|---|---|---|---|
+| A01 | Build and golden harness | Run the build and golden harness above. | No introduced build failures; both serialization directions and worker checks green; Description compatibility retained. | Not Run |
+| A02 | Package boundary inputs | Run package boundary cases: empty input, malformed JSON, duplicate IDs, bool/float ordinals, omitted/reordered/added output steps, unknown annotation references and extra confidence fields. | Safe explicit validation/InsufficientInput; no invented replacement, no partial output or self-score. Cooking text such as score dough is accepted. | Not Run |
+| A03 | Agent host and stream handling | Run agent host/configuration/stream cases. | Strict schema/store=false; caller tools/options stripped; complete output validated before emission; timeouts/cancellation clean resources; no fallback. | Not Run |
+| A04 | Workflow binding | Inspect common workflow binding cases in the golden harness. | Description and Instructions consume the same original snapshot independently; fan-in precedes exactly one shared assessment call; wrong agent/version/profile rejected. | Not Run |
+| A05 | Rubric scoring | Run rubric/assessment unit cases. | All-high=1, all-low=0, mixed=0.625; exact four criteria/rationale/references; unavailable means null overall, not zero or partial reweight. | Not Run |
+| A06 | Handoff API outcomes | Run handoff API success/unavailable/failure cases. | Separate captured original/proposed/annotations, versions/provenance/digests/attempts; Ready proposal may coexist with Unavailable assessment and Incomplete run. | Not Run |
+| A07 | Source currency after edits | Run same-working-Draft edit and superseding-version cases. | isSourceCurrent=false when version or actual content digest differs; captured source text remains unchanged. | Not Run |
+| A08 | Tampered or mismatched stored data | Run tampered-source/unknown references/status mismatch cases. | StoredDataInvalid or explicit invalid assessment, never trusted Ready/confidence from corrupt data. | Not Run |
+| A09 | Auth, tenant isolation and replay | Run auth/tenant/replay cases. | 401/403/404 as applicable; no cross-tenant content; repeated completion/replay does not duplicate or overwrite history. | Not Run |
+| A10 | Pending and failed parents | Check pending/failed parent cases. | No independently delivered preterminal proposal; explicit Pending/RunFailed/failure details without older-success substitution. | Not Run |
 
 ## Authorized Manual API Walkthrough
 
@@ -155,18 +155,18 @@ These are optional local/nonproduction checks, NOT a promise that the current ma
 
 Use the actual API base URL in your authenticated API client. UUID placeholders below must be replaced with real nonzero IDs. The client request key is new for a new test; retain it verbatim for a replay test.
 
-| ID | Action | Expected Result | Result |
-|---|---|---|---|
-| M01 | Record disposable recipe/version ID, current instructions/status, current selected release/policy and actual tested SHA. | Identifiable source baseline; common-release registration known rather than assumed. | Not Run |
-| M02 | As Admin GET /api/admin/enrichment-scoring-policy with query parameters registryId=common-release and registryVersion=1.0.0. | 200 with actual registry/rubrics. Unconfigured policy reports configured=false/valid=false; it is not silently defaulted. In that case stop live submission and mark Blocked until owner configures it. | Not Run |
-| M03 | POST /api/recipes/{recipeId}/enrichment-runs using body below. | 201 new run, Location/runId/frozen binding and cycle receipt; initial working Draft may be created. It is not evidence of completed generation/scoring. | Not Run |
-| M04 | Repeat the exact same request key/body. | 200 replay with same run identity; changed payload using the same key returns409 RequestKeyConflict. | Not Run |
-| M05 | Follow GET /api/enrichment-runs/{runId} until a terminal outcome. | Existing parent progress/states; no independent early Instructions delivery. If live agents/scorer are unavailable, record explicit error and Blocked genuine-success case, not Pass. | Not Run |
-| M06 | For an actually generated successful capability inspect instructions. | capabilityId recipe-instructions, source version/content/evidence digests, ordered original/proposed steps, separate annotations, actual served agent/version and attempts; requiresHumanApproval=true, projection=NotProjected, no canApply. | Not Run |
-| M07 | Inspect assessment and overall lifecycle independently. | Genuine score only with actual assessment provenance; four typed criteria. Missing real scoring is Unavailable/NotAssessed with null confidence and honest Incomplete status, not fake certainty or a complete recipe. | Not Run |
-| M08 | Re-read after an ordinary edit to the same disposable working Draft, if permitted by existing workflow. | Handoff retains original captured text; isSourceCurrent=false when content changed even if version ID stayed the same. No Apply/approval action is tested here. | Not Run |
-| M09 | Call GET without authentication, then as a user lacking Admin/RecipeEditor; use another-tenant/unknown run only in approved fixtures. | 401,403 or404 as applicable; no instruction content leakage. | Not Run |
-| M10 | Reopen/read the run and inspect recipe instructions. | Terminal captured output remains readable and attributable; generated text was never automatically applied, approved or published. Shared admission Draft creation is not mistaken for applying instructions. | Not Run |
+| ID | Case | Action | Expected Result | Result |
+|---|---|---|---|---|
+| M01 | Record the starting state | Record disposable recipe/version ID, current instructions/status, current selected release/policy and actual tested SHA. | Identifiable source baseline; common-release registration known rather than assumed. | Not Run |
+| M02 | Read the scoring policy | As Admin GET /api/admin/enrichment-scoring-policy with query parameters registryId=common-release and registryVersion=1.0.0. | 200 with actual registry/rubrics. Unconfigured policy reports configured=false/valid=false; it is not silently defaulted. In that case stop live submission and mark Blocked until owner configures it. | Not Run |
+| M03 | Start an enrichment run | POST /api/recipes/{recipeId}/enrichment-runs using body below. | 201 new run, Location/runId/frozen binding and cycle receipt; initial working Draft may be created. It is not evidence of completed generation/scoring. | Not Run |
+| M04 | Replay the same request | Repeat the exact same request key/body. | 200 replay with same run identity; changed payload using the same key returns409 RequestKeyConflict. | Not Run |
+| M05 | Follow the run to completion | Follow GET /api/enrichment-runs/{runId} until a terminal outcome. | Existing parent progress/states; no independent early Instructions delivery. If live agents/scorer are unavailable, record explicit error and Blocked genuine-success case, not Pass. | Not Run |
+| M06 | Inspect generated instructions | For an actually generated successful capability inspect instructions. | capabilityId recipe-instructions, source version/content/evidence digests, ordered original/proposed steps, separate annotations, actual served agent/version and attempts; requiresHumanApproval=true, projection=NotProjected, no canApply. | Not Run |
+| M07 | Inspect assessment and lifecycle | Inspect assessment and overall lifecycle independently. | Genuine score only with actual assessment provenance; four typed criteria. Missing real scoring is Unavailable/NotAssessed with null confidence and honest Incomplete status, not fake certainty or a complete recipe. | Not Run |
+| M08 | Re-read after a draft edit | Re-read after an ordinary edit to the same disposable working Draft, if permitted by existing workflow. | Handoff retains original captured text; isSourceCurrent=false when content changed even if version ID stayed the same. No Apply/approval action is tested here. | Not Run |
+| M09 | Unauthenticated and unauthorized access | Call GET without authentication, then as a user lacking Admin/RecipeEditor; use another-tenant/unknown run only in approved fixtures. | 401,403 or404 as applicable; no instruction content leakage. | Not Run |
+| M10 | Reopen the finished run | Reopen/read the run and inspect recipe instructions. | Terminal captured output remains readable and attributable; generated text was never automatically applied, approved or published. Shared admission Draft creation is not mistaken for applying instructions. | Not Run |
 
 Submit body (the first two members are required; other members are existing optional guards):
 
@@ -202,5 +202,5 @@ Automated and live status are separate. Passing controlled tests is not proof of
 - AB#67856 revision8; follow-up AB#68171 (comparison/apply/history/review/publication).
 - Reference format: AB#67854 implementation comment16491609/archival16510881, manual16491790, local automated/manual16510880, read for this request.
 - Repo docs: docs\API\enrichment-runs-api.md; docs\developers\reference\enrichment-scoring-policy-api.md; src\contracts\enrichment\release-v1\README.md; worker README and agent README.
-- Some older README paragraphs still describe the pre-C3/pre-binding stage. Current code/API docs and selected-registry tests show common-release/rubric registration exists; this does NOT mean the real scorer or deployment exists. Treat contradictory old unregistered/Description-only catalog prose as stale documentation, not permission to change runtime defaults.
+- Some older README paragraphs still describe the earlier stage, before binding. Current code/API docs and selected-registry tests show common-release/rubric registration exists; this does NOT mean the real scorer or deployment exists. Treat contradictory old unregistered/Description-only catalog prose as stale documentation, not permission to change runtime defaults.
 - No SQL mutation/report is required for this test plan. The real-Postgres automated suite supplies database evidence without asking you to alter stored run documents.

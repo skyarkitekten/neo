@@ -74,8 +74,8 @@ you record it and again in your final report.
 ### 3. Draft the plan (human gate)
 
 - Write the plan from the `neo-verification-template` skill's template, using the case matrix and
-  command-block format. Every criterion traces to at least one case. Every case has a stable ID, a
-  pass/fail observable expected result, and a negative or boundary case where one applies.
+  command-block format. Every criterion traces to at least one case. Every case has a stable ID, a short
+  plain name, a pass/fail observable expected result, and a negative or boundary case where one applies.
 - Choose the evidence layer per case from the skill's layer table. Do not add a live or manual layer
   unless automated layers cannot reach the property. Mark any missing prerequisite as `Blocked`.
 - Write the plan to the path the repository's `AGENTS.md` designates for verification plans. If none
@@ -114,7 +114,9 @@ you record it and again in your final report.
   an owner.
 - Do not count a skipped test, a filtered-to-zero run, or a mock-backed result as a pass for a
   live-proof case. Say what the evidence does not prove, from the plan's limitations section.
-- Report to the human: the gate verdict, the per-case table (ID, result, one-line evidence), the
+- Report to the human in plain language (load the `neo-plain-language` skill): lead with each case's name,
+  keep its ID beside it, and say what a tier means the first time you mention it. Include the gate verdict,
+  the per-case table (name, ID, result, one-line evidence), the
   validator's verdict and findings, the residual-risk list with owners, and the plan's path.
   Include the pinned SHA.
 - If the human asks, post the verdict as a PR comment with `gh pr comment`. Do not approve or request
