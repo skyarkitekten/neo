@@ -22,17 +22,18 @@ Draw risks from every prior PRD activity:
 | Scope definition   | Scope risk          | Deferred items turn out to be essential             |
 | Dependencies       | Delivery risk       | A critical dependency is delayed                    |
 
-Compile the full risk inventory:
+Compile the full risk inventory. Write each risk as a short sentence and refer to it by those words in later
+tables; do not give risks codes.
 
-| ID    | Risk                  | Category                                                                  | Source                            |
-| ----- | --------------------- | ------------------------------------------------------------------------- | --------------------------------- |
-| R-001 | _what could go wrong_ | _Market / Technical / Organizational / Regulatory / Delivery / Usability_ | _which PRD section surfaced this_ |
+| Risk                  | Category                                                                  | Source                            |
+| --------------------- | ------------------------------------------------------------------------- | --------------------------------- |
+| _what could go wrong_ | _Market / Technical / Organizational / Regulatory / Delivery / Usability_ | _which PRD section surfaced this_ |
 
 ### 2. Assess Likelihood and Impact
 
-| ID    | Risk   | Likelihood (1–5) | Impact (1–5) | Risk Score | Priority                       |
-| ----- | ------ | ---------------- | ------------ | ---------- | ------------------------------ |
-| R-001 | _risk_ | _score_          | _score_      | _product_  | Critical / High / Medium / Low |
+| Risk   | Likelihood (1–5) | Impact (1–5) | Risk Score | Priority                       |
+| ------ | ---------------- | ------------ | ---------- | ------------------------------ |
+| _risk_ | _score_          | _score_      | _product_  | Critical / High / Medium / Low |
 
 **Priority thresholds:**
 
@@ -45,9 +46,9 @@ Compile the full risk inventory:
 
 For every Critical and High risk:
 
-| ID    | Risk   | Strategy                             | Action            | Owner                | Trigger            |
-| ----- | ------ | ------------------------------------ | ----------------- | -------------------- | ------------------ |
-| R-001 | _risk_ | Avoid / Mitigate / Transfer / Accept | _specific action_ | _who is responsible_ | _when to activate_ |
+| Risk   | Strategy                             | Action            | Owner                | Trigger            |
+| ------ | ------------------------------------ | ----------------- | -------------------- | ------------------ |
+| _risk_ | Avoid / Mitigate / Transfer / Accept | _specific action_ | _who is responsible_ | _when to activate_ |
 
 **Strategies:**
 
@@ -60,9 +61,9 @@ For every Critical and High risk:
 
 Cross-reference with the scope definition's assumption table:
 
-| Risk ID | Related Assumption | Assumption Confidence | If Assumption Fails        |
+| Risk    | Related Assumption | Assumption Confidence | If Assumption Fails        |
 | ------- | ------------------ | --------------------- | -------------------------- |
-| R-001   | _assumption_       | High / Medium / Low   | _what happens to the risk_ |
+| _risk_  | _assumption_       | High / Medium / Low   | _what happens to the risk_ |
 
 Low-confidence assumptions that underpin Critical risks should be escalated to `design-thinking` for assumption testing.
 

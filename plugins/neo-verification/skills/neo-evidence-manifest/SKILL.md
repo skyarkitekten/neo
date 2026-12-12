@@ -138,10 +138,14 @@ comes first; the machine-readable block follows.
 
 ### Summary (Markdown)
 
+A person reads the summary, so it follows the `neo-plain-language` skill. Give the tier with what it means
+("T1, ordinary behavior change"). Write findings as sentences that name the criterion; finding ids such as
+`F1` appear only in the JSON block. Don't shorten "criterion 2" to a code.
+
 ```markdown
 ## Evidence
 
-**Verdict:** pass | fail | incomplete · **Tier:** T1 · **Head:** `abc1234` · **Base:** `def5678` · **Lock:** `9a8b7c6`
+**Verdict:** pass | fail | incomplete · **Tier:** T1 (ordinary behavior change) · **Head:** `abc1234` · **Base:** `def5678` · **Lock:** `9a8b7c6`
 
 | # | Validation criterion | Status | Evidence |
 | --- | --- | --- | --- |
@@ -149,7 +153,7 @@ comes first; the machine-readable block follows.
 | 2 | ... | unproven | Passes at base — the check does not exercise the new path |
 
 **Integrity:** locked set untouched · 0 suppressions added · tree clean · 0 flaky
-**Findings:** F1 (major, c2) — criterion implies idempotent retries; no check sends the same request twice
+**Findings:** major, on criterion 2 — the criterion implies idempotent retries; no check sends the same request twice
 **Gaps:** <what could not be proven and why — the list a human should read first>
 ```
 
@@ -238,8 +242,8 @@ machine proof is strong and where their judgment has to work hardest.
 
 | Verification step (the contract) | Supporting tasks / criteria | Machine evidence |
 | --- | --- | --- |
-| <step, verbatim> | #12 c1, c2 · #14 c1 | All proven (T1) |
-| <step, verbatim> | #13 c3 | **Thin** — 1 criterion unproven; no T2 property check |
+| <step, verbatim> | #12 criteria 1, 2 · #14 criterion 1 | All proven (tier T1) |
+| <step, verbatim> | #13 criterion 3 | **Thin** — 1 criterion unproven; no property check (tier T2) |
 | <step, verbatim> | — | **None** — rests entirely on BE judgment |
 
 **Read first:** <steps with thin or no machine evidence>

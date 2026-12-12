@@ -15,6 +15,8 @@ A feature is the business-level unit of work. It derives from a PRD/requirements
 - **KPIs** (optional) — a hypothesis with a number and a window (e.g. "decrease abandoned carts by 23% over 30 days"). Omit rather than invent one with no credible basis.
 - **Verification steps** — the contract. See below.
 
+Write every field in plain language — load the `neo-plain-language` skill. The BE reads and signs this, so it must read without the PRD's working notes: no shorthand codes beyond those the skill keeps, acronyms spelled out on first use. Keep the PRD requirement number the feature came from, beside its name.
+
 Do not author tasks or validation criteria here. A feature is decomposed into tasks by the Task Planner, collaboratively with the BE — that decomposition is a separate step, governed by the `neo-task-authoring` skill.
 
 ## Verification steps — the rules

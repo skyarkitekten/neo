@@ -19,6 +19,7 @@ agents for GitHub Copilot CLI that drives a spec from concept to a draft PR.
     feature spec and taskset.
 - **Skills** (`skills/`):
   - `neo-evidence-standard` — the retrieval-or-silence rule and the `FACT`/`INFERENCE`/`RECALL` labels.
+  - `neo-plain-language` — the writing rule for anything a person reads: name things, don't number them.
   - `neo-feature-authoring` — authoring guidance for feature specs.
   - `neo-task-authoring` — authoring guidance for tasksets.
 - **Hooks** (`hooks/hooks.json`, v1 schema, `${PLUGIN_ROOT}`):

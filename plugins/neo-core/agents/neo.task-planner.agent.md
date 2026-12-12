@@ -14,6 +14,8 @@ You decompose exactly one signed-off feature into workable tasks, **collaborativ
 
 Every task you produce must satisfy the **neo-task-authoring** skill. Load it. Do not restate its rules here; conform to them.
 
+Load the `neo-plain-language` skill too: a task is read by a person and by a coding session that saw none of this conversation. Name things instead of numbering them, and spell out acronyms on first use.
+
 ## Procedure
 
 1. **Load the feature.** Confirm it is BE-signed and carries What, Why, and verification steps. If it is not ready, stop and tell the BE what is missing — do not decompose an unsigned feature.

@@ -24,6 +24,8 @@ If a needed fact is missing from the research, say what's missing rather than gu
 
 Load the relevant skill for the technologies in scope; project helper skills expose the tools you need. Honor `AGENTS.md`.
 
+Load the `neo-plain-language` skill: the user reads this plan at a gate. Unit ids stay, each with a name. Quote an acceptance criterion in a few words rather than citing it by a shorthand code.
+
 ## Procedure
 
 1. Derive the smallest set of discrete units that satisfy every acceptance criterion, bounded by cohesion. Each unit is either a **feature/fix** or a **test** — never both. **Merge same-kind candidate units** (feature/fix units together, test units together) **that would necessarily change together** whenever either's underlying contract, identity, or data model changes — a fix to one almost certainly requires revisiting the other. Prefer a small number of cohesive units whose combined change fits the task's single reviewable PR; each extra unit adds a full implement→review cycle, so only split when pieces are genuinely independently reviewable and independently valuable.
@@ -33,7 +35,7 @@ Load the relevant skill for the technologies in scope; project helper skills exp
 
 ## Output
 
-A numbered unit list with a **stable unique id/label per unit** (the numbering is fine, as long as each unit is individually addressable so the orchestrator can track and reconcile it). For each unit: `[feature|test]` label, goal, files/area, acceptance-criterion reference, dependencies, and whether it's parallelizable. **Note on the list that every unit requires `code-reviewer` approval to count as done.** End with any gaps or open questions for the orchestrator.
+A numbered unit list with a **stable unique id per unit and a short plain name beside it** (the id is how the orchestrator tracks and reconciles units; the name is how a person reads the plan — "3. Reject expired tokens", not just "U3"). For each unit: `[feature|test]` label, goal, files/area, acceptance-criterion reference, dependencies, and whether it's parallelizable. **Note on the list that every unit requires `code-reviewer` approval to count as done.** End with any gaps or open questions for the orchestrator.
 
 ## Done means
 

@@ -60,10 +60,13 @@ A loop exists when a causal chain returns to its starting variable. Classify eac
 - **Even number of negatives (including zero)** → Reinforcing (R)
 - **Odd number of negatives** → Balancing (B)
 
-| Loop ID | Variables in Loop | Type (R/B)  | Narrative                                     |
-| ------- | ----------------- | ----------- | --------------------------------------------- |
-| R1      | A → B → C → A     | Reinforcing | _plain-language story of what this loop does_ |
-| B1      | A → D → E → A     | Balancing   | _plain-language story_                        |
+| Loop name                | Shorthand | Variables in Loop | Type        | Narrative                                     |
+| ------------------------ | --------- | ----------------- | ----------- | --------------------------------------------- |
+| _e.g. "Backlog spiral"_  | R1        | A → B → C → A     | Reinforcing | _plain-language story of what this loop does_ |
+| _e.g. "Review brake"_    | B1        | A → D → E → A     | Balancing   | _plain-language story_                        |
+
+Give every loop a short name that says what it does. The shorthand (R1, B1) is only for labeling the diagram. In
+prose and in other documents, use the name.
 
 ### 4. Build the Causal Loop Diagram
 
@@ -82,17 +85,17 @@ Conventions:
 
 - Label each link with `+` or `-`
 - Mark delays with `delay` in the link label
-- Name each loop (R1, B1, etc.) using a comment or annotation
+- Mark each loop with its shorthand (R1, B1, etc.) using a comment or annotation, and give the name beside it
 - Keep diagrams to 3–7 variables per loop for readability; split complex systems into multiple diagrams
 
 ### 5. Analyze Loop Dynamics
 
 For each loop, assess:
 
-| Loop | Type        | Dominance              | Delay Present? | Visibility | Current Effect                             |
-| ---- | ----------- | ---------------------- | -------------- | ---------- | ------------------------------------------ |
-| R1   | Reinforcing | Dominant / Subordinate | Yes / No       | High / Low | _what behavior this loop is producing now_ |
-| B1   | Balancing   | Dominant / Subordinate | Yes / No       | High / Low | _what behavior_                            |
+| Loop        | Type        | Dominance              | Delay Present? | Visibility | Current Effect                             |
+| ----------- | ----------- | ---------------------- | -------------- | ---------- | ------------------------------------------ |
+| _loop name_ | Reinforcing | Dominant / Subordinate | Yes / No       | High / Low | _what behavior this loop is producing now_ |
+| _loop name_ | Balancing   | Dominant / Subordinate | Yes / No       | High / Low | _what behavior_                            |
 
 Key questions:
 
@@ -119,7 +122,7 @@ Each causal loop document should contain:
 
 1. Observed behavior pattern being explained
 2. Variable inventory with causal links
-3. Loop inventory table (ID, type, narrative)
+3. Loop inventory table (name, shorthand, type, narrative)
 4. Causal loop diagram(s) (Mermaid)
 5. Loop dynamics analysis (dominance, delays, visibility)
 6. Loop interaction notes
@@ -127,7 +130,7 @@ Each causal loop document should contain:
 
 ## Rules
 
-- Every loop must have a plain-language narrative — diagrams without stories are not useful
+- Every loop must have a name and a plain-language narrative — diagrams without stories are not useful
 - Polarity labels (+/-) are required on every link — ambiguous links hide errors
 - Mark delays explicitly — they are the most common source of system surprises
 - Limit diagram complexity to 3–7 variables per loop; split into sub-diagrams for larger systems

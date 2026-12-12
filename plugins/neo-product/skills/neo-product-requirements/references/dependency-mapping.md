@@ -11,11 +11,12 @@
 
 ### 1. Identify Dependencies
 
-Examine user stories, scope definition, and architecture context to list everything the feature depends on:
+Examine user stories, scope definition, and architecture context to list everything the feature depends on. Name
+each dependency in plain words and use that name in later tables; do not give dependencies codes.
 
-| ID    | Dependency                    | Type                                         | Owner         | Status                                          | Required By                |
-| ----- | ----------------------------- | -------------------------------------------- | ------------- | ----------------------------------------------- | -------------------------- |
-| D-001 | _what the feature depends on_ | Technical / Organizational / External / Data | _who owns it_ | Available / In Progress / Not Started / Unknown | _which story or milestone_ |
+| Dependency                    | Type                                         | Owner         | Status                                          | Required By                |
+| ----------------------------- | -------------------------------------------- | ------------- | ----------------------------------------------- | -------------------------- |
+| _what the feature depends on_ | Technical / Organizational / External / Data | _who owns it_ | Available / In Progress / Not Started / Unknown | _which story or milestone_ |
 
 **Dependency types:**
 
@@ -26,9 +27,9 @@ Examine user stories, scope definition, and architecture context to list everyth
 
 ### 2. Assess Risk per Dependency
 
-| ID    | Dependency   | Likelihood of Delay (1–5) | Impact of Delay (1–5) | Risk Score | Mitigation              |
-| ----- | ------------ | ------------------------- | --------------------- | ---------- | ----------------------- |
-| D-001 | _dependency_ | _score_                   | _score_               | _product_  | _what to do if delayed_ |
+| Dependency   | Likelihood of Delay (1–5) | Impact of Delay (1–5) | Risk Score | Mitigation              |
+| ------------ | ------------------------- | --------------------- | ---------- | ----------------------- |
+| _dependency_ | _score_                   | _score_               | _product_  | _what to do if delayed_ |
 
 Sort by risk score descending.
 

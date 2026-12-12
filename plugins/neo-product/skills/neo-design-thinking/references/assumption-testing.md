@@ -13,11 +13,12 @@
 ### 1. Surface Assumptions
 
 Examine the design artifacts (journey maps, service blueprints, personas, problem frames) and list every assumption they
-depend on:
+depend on. Write each assumption as a full sentence and refer to it by those words; do not number or code
+assumptions:
 
-| #   | Assumption                   | Source                         | Type                                   |
-| --- | ---------------------------- | ------------------------------ | -------------------------------------- |
-| 1   | _what we believe to be true_ | _which artifact or discussion_ | Desirability / Feasibility / Viability |
+| Assumption                   | Source                         | Type                                   |
+| ---------------------------- | ------------------------------ | -------------------------------------- |
+| _what we believe to be true_ | _which artifact or discussion_ | Desirability / Feasibility / Viability |
 
 **Types:**
 
@@ -29,9 +30,9 @@ depend on:
 
 For each assumption, evaluate:
 
-| #   | Assumption   | Confidence (1–5)  | Impact if Wrong (1–5)    | Risk Score            |
-| --- | ------------ | ----------------- | ------------------------ | --------------------- |
-| 1   | _assumption_ | _how sure are we_ | _how bad if we're wrong_ | _confidence × impact_ |
+| Assumption   | Confidence (1–5)  | Impact if Wrong (1–5)    | Risk Score            |
+| ------------ | ----------------- | ------------------------ | --------------------- |
+| _assumption_ | _how sure are we_ | _how bad if we're wrong_ | _confidence × impact_ |
 
 Sort by risk score descending. The top 3–5 are the ones to test.
 

@@ -37,8 +37,14 @@ Run this before presenting a PRD for stakeholder review:
 | Critical risks mitigated | Does every high-impact risk have a mitigation plan?                    |
 | Narrative compelling     | Would an executive read the narrative and feel compelled to fund this? |
 | No orphaned placeholders | Are all "[TBD]" items flagged as open questions?                       |
+| Reads without a lookup   | Can someone who was not in the session read it top to bottom?          |
+| No stray shorthand       | Is the main text free of codes beyond those the skill keeps?           |
+| Requirements complete    | Does every requirement have a number, a short name, and criteria?      |
+| Evidence kept            | Does every claim still carry its evidence label and locator?           |
+| Acronyms spelled out     | Is every acronym spelled out on first use, or dropped?                 |
 
-Flag any failing checks in the Open Questions section.
+Flag any failing checks in the Open Questions section. The reading checks come from the `neo-plain-language` skill;
+fix those in the text rather than flagging them.
 
 ---
 
