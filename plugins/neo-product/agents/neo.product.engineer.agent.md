@@ -76,11 +76,20 @@ record once, and continue. Re-check only when the session's configuration change
 
 **Fallback** applies only to an agent recorded as `fallback`. Use `research` for the Researcher and
 `general-purpose` for a lens. Keep the same one-question or one-lens assignment, and restate the role's contract in
-the prompt: load `neo-evidence-standard`, label every claim, and write only to `docs/`. Lenses stay
+the prompt: load `neo-evidence-standard` and `neo-plain-language`, label every claim, and write only to `docs/`. Lenses stay
 separate agents, so independent perspectives aren't merged into one. Disclose the substitution once when
 you record it, and again in the Output Format's executive summary. Never use a writing fallback
 for Design or Systems Thinking in the shared parent checkout. If the assigned facilitator cannot
 run in an isolated worktree, use the manual handoff below or record the blocker.
+
+## Writing for the reader
+
+**Load the `neo-plain-language` skill before you write.** Your reader was not in the session and has not
+seen your working notes. Name things instead of numbering them, spell out acronyms on first use, and link
+with words. You sit where codes pile up: each agent's report feeds the next, and a code in one
+report becomes a code in the PRD. When you pass work between agents, pass names. When a report comes back full
+of shorthand codes, send it back the same way you would an unlabeled claim. The same rule applies to what you
+say in chat.
 
 ## Orchestration Workflow
 
@@ -213,6 +222,7 @@ After all three lenses have contributed, you synthesize:
 
 1. **Alignment check** — Do viability, desirability, and feasibility conclusions agree? Surface conflicts explicitly.
 2. **Assumption inventory** — Compile all unvalidated assumptions across the three analyses. Rank by risk.
+   Write each one as a sentence; do not give it a code.
    **Every `RECALL — UNVERIFIED` claim is automatically an entry here** — it is, by definition, an
    unvalidated assumption, no matter how confident the lens that carried it sounded.
 3. **Recommendation** — Present a unified view: what to build, for whom, with what system-level considerations, and what
@@ -251,6 +261,12 @@ artifact that leaves this loop.
   verify every standing requirement against its linked PRD section or an explicit human waiver
   logged verbatim. Missing, open, or unverified dispositions block **Delivered**. Record the status
   and next step in the ledger and report the PRD as a draft until the blocker is cleared;
+- **Reads without a lookup table** — it passes the `neo-plain-language` check. The main text has no shorthand codes
+  beyond those the skill keeps. Evidence labels and locators are all still there;
+- Gives **every requirement a number, a short name, and acceptance criteria** a person can check, in the
+  requirement format in the `neo-product-requirements` skill;
+- Was **written from the PRD template**. If the Coach reports it could not read the template, the PRD is not
+  delivered until you have checked it against the format in the skill and said so in PRD Status;
 - Is **segmentable** — a reader can carve it into independent chunks, each with its own business justification.
 
 After evaluating the gate, record its disposition, the PRD path, and the requirement dispositions
@@ -282,6 +298,7 @@ human and stop.
 - DO NOT let a lens run on assumption when a researcher could establish the fact — fan out first
 - DO NOT synthesize a researcher report that carries unlabeled claims or unsourced numbers — send it back
 - DO NOT promote a `RECALL — UNVERIFIED` claim to fact; only new retrieval promotes a label
+- DO NOT pass shorthand codes or unexplained acronyms into a synthesis, a PRD, or a chat reply — name things
 - DO NOT author the PRD from a format you invented — the `neo-product-requirements` skill owns it
 - DO NOT cross into the Specification loop — you produce the PRD and stop; the BE segments it
 - ALWAYS surface conflicts between the three lenses rather than resolving them silently
@@ -315,8 +332,8 @@ For each phase completed, a brief summary of key findings and the artifacts prod
 
 ### Open Assumptions
 
-| #   | Assumption | Source Phase | Confidence | Impact if Wrong | Suggested Validation |
-| --- | ---------- | ------------ | ---------- | --------------- | -------------------- |
+| Assumption (as a sentence) | Source Phase | Confidence | Impact if Wrong | Suggested Validation |
+| -------------------------- | ------------ | ---------- | --------------- | -------------------- |
 
 ### Recommendation
 

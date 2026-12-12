@@ -77,8 +77,47 @@ If ambiguous, ask.
    [assets/prd-template.md](./assets/prd-template.md). See [prd-assembly.md](./references/prd-assembly.md) for assembly
    guidance. Do not deviate from section order, though you may omit sections that are genuinely irrelevant.
 
+   **If you cannot read the template file, say so at the top of your reply.** Do not present the PRD as written
+   from the template. Use the section order and requirement format below, which repeat its essentials.
+
+### Section order
+
+TL;DR, Problem Statement, Narrative, Goals & Success Metrics (with Non-Goals), Target Users, User Stories & Use
+Cases, Solution Overview, Functional Requirements, User Experience, Technical Considerations, Dependencies & Risks,
+Milestones & Sequencing, Go-to-Market Considerations, Open Questions, Appendix.
+
+### Requirement format
+
+Group requirements under P0, P1 and P2. Number them once, in order, across all three groups. Write each one as:
+
+```markdown
+**4. Audit export**
+
+An administrator can download the audit log for a date range as a file.
+
+Acceptance criteria:
+
+- The file contains every log entry in the range and no others.
+- A range with no entries produces an empty file, not an error.
+```
+
+- Every requirement has a number, a short name, and at least one acceptance criterion a person can check.
+- Acceptance criteria are plain bullets. Do not number them.
+- When you mention a requirement elsewhere, lead with its name: "the audit export (requirement 4)", not "R4".
+
+### Checks before you hand over
+
+- Every requirement has a number, a short name, a priority and acceptance criteria.
+- The main text has no shorthand codes beyond those the `neo-plain-language` skill keeps.
+- Every claim still carries its evidence label and what that label requires.
+- Every acronym is spelled out on first use, or dropped.
+
 ### Writing Guidelines
 
+- **Write for a reader who was not in the session.** Load the `neo-plain-language` skill and follow it. Name
+  tests, concepts, assumptions and hypotheses instead of numbering them, spell out acronyms on first use, and
+  link with words. Requirement numbers, P0/P1/P2, evidence labels and real locators stay. Other shorthand
+  does not, wherever it came from.
 - Be as detailed as possible. In every section, give specific examples. Don't be afraid to dive into implementation
   details.
 - When in doubt, add more detail — not less.

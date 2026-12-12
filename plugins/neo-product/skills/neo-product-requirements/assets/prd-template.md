@@ -4,6 +4,9 @@
 
 ---
 
+<!-- Write for a reader who was not in the session: name things instead of numbering them, spell out acronyms on
+     first use, and link with words. See the neo-plain-language skill. Delete this comment. -->
+
 ## TL;DR
 
 > One or two sentences. What are we building and why does it matter right now?
@@ -85,23 +88,31 @@ references when available.
 
 ## Functional Requirements
 
+Number requirements once, in order, across all three priorities. Give each a short name and lead with the name
+when you mention it elsewhere ("the audit export, requirement 4"). Write acceptance criteria as plain bullets
+under the requirement; do not number them.
+
 ### P0 — Must Have (Launch Blockers)
 
-| #   | Requirement | Acceptance Criteria |
-| --- | ----------- | ------------------- |
-|     |             |                     |
+**1. [Short requirement name]**
+
+What the product must do, in one or two sentences.
+
+Acceptance criteria:
+
+- [Something a person can check]
 
 ### P1 — Should Have
 
-| #   | Requirement | Acceptance Criteria |
-| --- | ----------- | ------------------- |
-|     |             |                     |
+**N. [Short requirement name]**
+
+Requirement, then acceptance criteria as bullets.
 
 ### P2 — Nice to Have
 
-| #   | Requirement | Acceptance Criteria |
-| --- | ----------- | ------------------- |
-|     |             |                     |
+**N. [Short requirement name]**
+
+Requirement, then acceptance criteria as bullets.
 
 ---
 
@@ -157,9 +168,9 @@ Break the work into milestones. Do not use specific dates — use relative timef
 
 ## Open Questions
 
-| #   | Question | Owner | Due |
-| --- | -------- | ----- | --- |
-|     |          |       |     |
+| Question | Owner | Due |
+| -------- | ----- | --- |
+|          |       |     |
 
 ---
 
@@ -168,3 +179,5 @@ Break the work into milestones. Do not use specific dates — use relative timef
 - Supporting research, customer interviews, competitive analysis, data pulls.
 - Previous decisions and rationale.
 - Change log.
+- Name-to-code map (only if needed): one table that maps each plain name used above to the code and source it
+  had in the working documents, so evidence can still be traced. Keep those codes out of the main text.

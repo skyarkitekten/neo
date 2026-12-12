@@ -81,3 +81,5 @@ artifacts from `docs/design/system-models/` or `docs/design/system-boundaries/` 
 - Do not make source-code or infrastructure implementation decisions — this skill maps system dynamics and behavior, not code or deployment structure
 - Do not evaluate business viability — delegate to the `Neo Product Coach` agent
 - Present leverage points as hypotheses, not certainties — they require validation
+- Write every artifact for a reader who was not in the session — load the `neo-plain-language` skill. Name loops,
+  stocks, delays and interventions; do not refer to them by code or number in prose

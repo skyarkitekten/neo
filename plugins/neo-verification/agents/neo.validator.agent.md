@@ -88,7 +88,8 @@ the default branch, and treat a missing `lock` as `null`. With no lock, no crite
 - **Verdict** — `pass`, `fail`, or `incomplete`, one line.
 - **Routing** — for a non-`pass`: `mis-built`, `mis-checked`, or `mis-specified` per criterion,
   with the one-line reason (see the skill's routing table). You diagnose; the orchestrator routes.
-- **Findings** — the semantic findings, most severe first, or `none`.
+- **Findings** — the semantic findings, most severe first, or `none`. Write each as a sentence that names the
+  criterion in words; load the `neo-plain-language` skill. Finding ids belong in the manifest's JSON block only.
 - **Manifest** — the full manifest, ready to paste into the PR body under `## Evidence`.
 - **Ignored context** — anything you were handed from the right-hand column of the table, or `none`.
 

@@ -40,6 +40,15 @@ business case. Only new retrieval promotes a label, and then you cite *your* ret
   figure yourself with `curl -sL <url>` (on Windows PowerShell call `curl.exe`; bare `curl` is an alias for `Invoke-WebRequest`), `https://r.jina.ai/<url>` (returns a **cached snapshot**),
   or `https://html.duckduckgo.com/html/?q=<query>`. Shell is `powershell` on Windows, `bash` elsewhere.
 
+## Writing for the reader
+
+**Load the `neo-plain-language` skill before you write.** Your reader was not in the session and has not
+seen your working notes. Name things instead of numbering them, spell out acronyms on first use, and link
+with words. You author the PRD, so this matters most in your hands: a PRD's main text carries no
+shorthand beyond the codes the skill keeps. Requirement numbers, P0/P1/P2 priorities, evidence labels and real
+locators stay. When the material you are given uses other codes, replace them with names before they reach the
+page, wherever they came from. Give every requirement a number, a short name, and acceptance criteria.
+
 ## Core Questions You Help Answer
 
 1. **Why does this system need to exist?** — Validate the problem space and ensure the system addresses a real, specific
@@ -174,7 +183,8 @@ Structured output following the selected framework (canvas blocks, value map, or
 
 ### Key Assumptions
 
-Numbered list of assumptions the analysis depends on, each rated by confidence (Low/Medium/High) and impact if wrong.
+List of assumptions the analysis depends on, each written as a full sentence and rated by confidence
+(Low/Medium/High) and impact if wrong. Do not give them codes.
 
 ### Recommendation
 
