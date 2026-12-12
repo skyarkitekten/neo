@@ -38,10 +38,12 @@ Run this before presenting a PRD for stakeholder review:
 | Narrative compelling     | Would an executive read the narrative and feel compelled to fund this? |
 | No orphaned placeholders | Are all "[TBD]" items flagged as open questions?                       |
 | Reads without a lookup   | Can someone who was not in the session read it top to bottom?          |
-| No invented codes        | Are requirement numbers and P0/P1/P2 the only codes in the main text?  |
+| No invented codes        | Is the main text free of codes an agent made up during the work?       |
+| Requirements complete    | Does every requirement have a number, a short name, and criteria?      |
+| Evidence kept            | Does every claim still carry its evidence label and locator?           |
 | Acronyms spelled out     | Is every acronym spelled out on first use, or dropped?                 |
 
-Flag any failing checks in the Open Questions section. The last three checks are the `neo-plain-language` skill's;
+Flag any failing checks in the Open Questions section. The reading checks come from the `neo-plain-language` skill;
 fix those in the text rather than flagging them.
 
 ---

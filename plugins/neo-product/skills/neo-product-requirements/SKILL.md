@@ -81,7 +81,8 @@ If ambiguous, ask.
 
 - **Write for a reader who was not in the session.** Load the `neo-plain-language` skill and follow it. Name
   tests, concepts, assumptions and hypotheses instead of numbering them, spell out acronyms on first use, and
-  link with words. The only codes in the main text are requirement numbers and P0/P1/P2.
+  link with words. Requirement numbers, P0/P1/P2, evidence labels and real locators stay; codes invented during
+  the work do not.
 - Be as detailed as possible. In every section, give specific examples. Don't be afraid to dive into implementation
   details.
 - When in doubt, add more detail — not less.

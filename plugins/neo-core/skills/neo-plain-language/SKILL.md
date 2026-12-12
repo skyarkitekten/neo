@@ -45,12 +45,16 @@ the name in prose.
 | ------------------------------------------------ | ----------------------------------------------- |
 | Requirement numbers and P0/P1/P2 in a PRD        | The Specification loop splits the PRD by them   |
 | Unit ids in an implementation plan               | The orchestrator assigns and tracks units by id |
-| Verification case IDs and tiers                  | The evidence manifest records them              |
+| Verification case IDs, tiers, criterion numbers  | The evidence manifest records them              |
+| Diagram shorthand, such as R1 and B1 for loops   | A diagram label has no room for the full name   |
 | Issue and PR numbers, commit hashes, file paths  | They are the real address of the thing          |
 | `FACT`, `INFERENCE`, `RECALL — UNVERIFIED`       | Owned by the `neo-evidence-standard` skill      |
 
 This skill does not change the evidence labels or loosen the evidence standard. Every claim still
-needs its label and its locator.
+needs its label and its locator. When you rewrite a sentence to remove a code, the label and the
+locator stay.
+
+Ordinary numbers are not codes. Numbered steps, scores, counts and ranks are fine.
 
 If someone needs other codes to trace evidence, put them in an appendix: one table that maps each
 plain name to its code and source. Keep them out of the main text.
@@ -64,15 +68,18 @@ Before:
 
 After:
 
-> Who pays (unproven): nobody has shown who would fund this. The design centres on the agent manager
-> and the site reliability team, who may not be the buyers
+> Who pays (an open assumption): nobody has shown who would fund this. `INFERENCE`: the design
+> centres on the agent manager and the site reliability team, who may not be the buyers
 > ([the synthesis, Conflicts](../synthesis.md#conflicts)). The viability interviews will test this
 > with a real process owner, then a sponsor.
+
+The invented codes are gone. The evidence label and the link to the source are still there.
 
 ## Check before you finish
 
 - [ ] Could someone who was not in the session read this top to bottom without a lookup table?
 - [ ] Is every code in the main text one of the codes that stay, shown beside a plain name?
+- [ ] Does every claim still carry its evidence label and locator?
 - [ ] Is every acronym spelled out on first use, or dropped?
 - [ ] Does every cross-reference say in words what it points to?
 - [ ] Does each thing have one name, used the same way throughout?
