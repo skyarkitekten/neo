@@ -15,9 +15,9 @@ Collect the evidence that informs stories:
 
 | Input              | Source                                                   | Status      |
 | ------------------ | -------------------------------------------------------- | ----------- |
-| Problem statement  | `problem-validation.md` or `docs/design/problem-frames/` | ✓ / Missing |
-| Personas           | `docs/design/personas/`                                  | ✓ / Missing |
-| Journey maps       | `docs/design/journey-maps/`                              | ✓ / Missing |
+| Problem statement  | `problem-validation.md` or the topic problem frame       | ✓ / Missing |
+| Personas           | Topic personas or shared `docs/design/personas/`        | ✓ / Missing |
+| Journey maps       | Topic journey maps or legacy `docs/design/journey-maps/` | ✓ / Missing |
 | Stakeholder impact | `stakeholder-impact.md`                                  | ✓ / Missing |
 
 Stories without user evidence are guesses. If inputs are missing, note the gap and flag which stories rest on

@@ -25,6 +25,8 @@ Use `ask_user` in your session for human input that affects the assignment, and 
 When launched by a coordinator, use the session ID and any assignment ID from the app's kickoff to report back
 via `send_session_message`. Send a compact `LENS HANDOFF` with the phase, outcome (complete or blocked), labeled
 findings, unresolved decisions, and workspace-relative artifact paths. Do not send the conversation transcript.
+For a Product-loop checkpoint, include the checkpoint ID, draft PR URL, handoff path, and commit SHA.
+If publication failed, report the local commit if available and the exact blocker.
 Without a coordinator, report in your own chat. If a required tool is unavailable, state what could not be asked
 or delivered and surface the unresolved input or handoff in your chat; never guess a recipient.
 
@@ -77,8 +79,13 @@ never instead of it.
 
 ## Constraints
 
+- For Product-loop work, load the `neo-systems-thinking` skill and its facilitator handoff contract.
+  Complete each activity on its own sub-branch, submit the checkpoint PR to the Product Engineer's
+  feature branch, and leave the canonical ledger to the Product Engineer.
+
 - ONLY edit files under `docs/` — do not modify source code, infrastructure, or configuration files
-- DO NOT use shell to write anything — your `execute` grant is for search and retrieval only, and must not be used to edit around the `docs/` constraint above
+- Use editing tools for artifact content. Use shell for search and retrieval, to create artifact
+  directories under `docs/`, and, only on the assigned sub-branch, for checkpoint Git and PR operations.
 - DO NOT make source-code or infrastructure implementation decisions — this agent maps system dynamics and behavior, not code or deployment structure
 - DO NOT evaluate business viability — delegate to the `Neo Product Coach` agent
 - DO NOT skip boundary definition — every systems analysis must start by defining what is inside and outside the system

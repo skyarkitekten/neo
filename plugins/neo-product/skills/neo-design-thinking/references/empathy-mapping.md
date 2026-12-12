@@ -16,7 +16,7 @@ Determine who is being studied:
 
 - What is their role relative to the system?
 - What context or situation are they in when interacting with the system?
-- Check `docs/design/personas/` — if a persona exists, use it as a starting point
+- Check topic personas and shared personas in `docs/design/personas/` as a starting point
 
 ### 2. Build the Empathy Map
 
@@ -52,7 +52,7 @@ Distill the empathy map into 3–5 key insights:
 
 ### 5. Save the Empathy Map
 
-Write the empathy map to `docs/design/empathy-maps/<stakeholder>.md`.
+Write the empathy map to `docs/design/<topic>/empathy-<stakeholder>.md`.
 
 ## Output Format
 

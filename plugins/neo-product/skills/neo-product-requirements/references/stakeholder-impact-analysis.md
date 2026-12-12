@@ -11,7 +11,7 @@
 
 ### 1. Import Stakeholder Data
 
-Check `docs/design/stakeholder-maps/` for existing stakeholder research. If a stakeholder map exists, use it as the
+Check the topic ledger and folder, then shared `docs/design/stakeholder-maps/`. If a stakeholder map exists, use it as the
 starting point. If not, run a lightweight identification:
 
 List every group that:
@@ -69,4 +69,4 @@ Write to `docs/design/requirements/<feature>/stakeholder-impact.md`.
 - Costs/burdens are as important as benefits — features that help one group while burdening another need explicit
   trade-off decisions
 - If a critical stakeholder is "Unaware," flag it — they need to be engaged before requirements are finalized
-- Import from `docs/design/stakeholder-maps/` whenever stakeholder maps already exist — do not duplicate research
+- Reuse topic or shared stakeholder maps whenever they already exist — do not duplicate research
