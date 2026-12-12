@@ -2,7 +2,8 @@
 
 ## When to Use
 
-- A problem frame (POV + HMW questions) is defined and the team is ready to explore solutions
+- A problem frame (a point-of-view statement and "How Might We" (HMW) questions) is defined and the team is ready
+  to explore solutions
 - The team is stuck on a single solution and needs to expand the option space
 - Evaluating multiple competing ideas and need a structured way to converge
 - Generating concepts before prototyping or journey mapping a future state
@@ -39,17 +40,17 @@ Apply structured ideation techniques. Choose one or more:
 
 Record all ideas without judgment:
 
-| #   | Idea                | HMW Question Addressed | Technique Used                 |
-| --- | ------------------- | ---------------------- | ------------------------------ |
-| 1   | _brief description_ | _which HMW_            | _Crazy 8s / SCAMPER / Yes-And_ |
+| Idea                | HMW Question Addressed | Technique Used                 |
+| ------------------- | ---------------------- | ------------------------------ |
+| _brief description_ | _which HMW_            | _Crazy 8s / SCAMPER / Yes-And_ |
 
 ### 3. Converge — Evaluate and Prioritize
 
 Score each idea against three criteria:
 
-| #   | Idea   | User Impact (1–5) | Feasibility (1–5) | Novelty (1–5) | Total | Rank   |
-| --- | ------ | ----------------- | ----------------- | ------------- | ----- | ------ |
-| 1   | _idea_ | _score_           | _score_           | _score_       | _sum_ | _rank_ |
+| Idea   | User Impact (1–5) | Feasibility (1–5) | Novelty (1–5) | Total | Rank   |
+| ------ | ----------------- | ----------------- | ------------- | ----- | ------ |
+| _idea_ | _score_           | _score_           | _score_       | _sum_ | _rank_ |
 
 Apply dot-voting or weighted scoring to narrow down to the top 3–5 concepts.
 
@@ -61,7 +62,7 @@ For each top-ranked concept, expand into a concept card:
 | ----------------------- | ----------------------------------------- |
 | **Concept Name**        | Short, memorable label                    |
 | **Description**         | 2–3 sentence explanation                  |
-| **User Need Addressed** | Which POV/HMW this solves                 |
+| **User Need Addressed** | Which need or HMW question this solves    |
 | **How It Works**        | Brief walkthrough of the experience       |
 | **Key Assumptions**     | What must be true for this to succeed     |
 | **Risks**               | What could go wrong                       |

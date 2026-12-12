@@ -97,9 +97,9 @@ This repo has nothing to compile, lint, or unit-test in the app sense. Do **not*
   ```bash
   export COPILOT_HOME=$(mktemp -d)
   copilot plugin marketplace add .       # must run from the repo root
-  copilot plugin install neo-core@neo    # must say "Installed 3 skills."
-  copilot plugin install neo-product@neo # must say "Installed 4 skills."
-  copilot plugin install neo-verification@neo # must say "Installed 3 skills."
+  copilot plugin install neo-core@neo    # must say "Installed 4 skills."
+  copilot plugin install neo-product@neo # must say "Installed 5 skills."
+  copilot plugin install neo-verification@neo # must say "Installed 4 skills."
   copilot plugin list                    # confirms installed, enabled, and live directory
   copilot -p "List the exact names of every skill available to you and nothing else."
   ```
@@ -216,6 +216,9 @@ copilot plugin marketplace remove neo
 - **Evidence discipline is a shipped contract**, not a style preference — the `neo-evidence-standard`
   skill (duplicated into both plugins) owns the retrieval-or-silence rule and the
   `FACT` / `INFERENCE` / `RECALL — UNVERIFIED` labels. Agents that gather or consume evidence must load it.
+- **Plain language is a shipped contract too.** The `neo-plain-language` skill (duplicated into every plugin)
+  owns the rule that documents and chat replies name things instead of numbering them, and lists the few codes
+  that stay. Agents that write for people must load it. Keep the copies identical.
 
 - `docs/README.md` is a two-door hub: **user** docs (`getting-started.md`, `guides/`) sit at the
   `docs/` top level; **contributor** docs live under `docs/contributing/` (`reference/`, `guides/`,

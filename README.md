@@ -15,15 +15,16 @@ holds manifests, docs, and dev-time-only tooling.
 - `AGENTS.md` — project context agents read (layout, checks, guardrails).
 - `plugins/neo-core/` — the baseline plugin. Agents (`business-engineer` and `technical-engineer`
   orchestrators, plus `researcher`, `implementation-planner`, `code-writer`, `code-reviewer`,
-  `feature-agent`, `task-planner`), the two authoring skills and `neo-evidence-standard`, the
+  `feature-agent`, `task-planner`), the two authoring skills, `neo-evidence-standard` and `neo-plain-language`, the
   observability hooks + logger, and `analyze_agent_logs.py`.
 - `plugins/neo-product/` — the optional Product loop. Agents (`product.engineer` orchestrator, plus
   `product.researcher`, `product.coach`, `design.thinking`, `systems.thinking`), the three product
-  skills, its own copy of `neo-evidence-standard`, and its own copy of the hooks + logger.
+  skills, its own copies of `neo-evidence-standard` and `neo-plain-language`, and its own copy of the hooks +
+  logger.
 - `plugins/neo-verification/` — the optional Verification loop (0.2 preview). Agents
   (`verification-loop` orchestrator, plus the independent `validator`), the
-  `neo-verification-template` and `neo-evidence-manifest` skills, its own copy of
-  `neo-evidence-standard`, the hooks + logger, and an opt-in locked-checks guard.
+  `neo-verification-template` and `neo-evidence-manifest` skills, its own copies of
+  `neo-evidence-standard` and `neo-plain-language`, the hooks + logger, and an opt-in locked-checks guard.
 - `.github/agents/` (repo root) — `master-control`, the **dev-time** agent that authors this
   harness config. Never shipped.
 - `.github/plugin/marketplace.json` — the marketplace manifest (stays at root, lists each plugin
