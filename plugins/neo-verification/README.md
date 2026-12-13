@@ -6,7 +6,7 @@ that, together with an independent agent that tries to falsify the change.
 
 > **Version 0.2 is a standalone preview.** Nothing in `neo-core` hands work to this plugin yet. To use
 > it, select **Verification Loop** as the session agent and give it a task, a feature or a draft PR.
-> See [verification-loop.md](https://github.com/skyarkitekten/neo/blob/main/docs/contributing/design/verification-loop.md)
+> See [verification-loop.md](https://github.com/skyarkitekten/neo/blob/main/docs/contribute/design/verification-loop.md)
 > § Rollout for the remaining work.
 
 ## What's inside
@@ -37,7 +37,7 @@ that, together with an independent agent that tries to falsify the change.
   - An opt-in **locked-checks guard** in `hooks/scripts/guard-locked-checks.{sh,ps1}`. It stops the
     builder from editing checks after they are locked. It ships **unregistered**, and it only slows
     edits down. The real protection is the validator's `git diff <lock>..<head>` audit. To opt in,
-    see [enforcement.md § Locked checks](https://github.com/skyarkitekten/neo/blob/main/docs/contributing/guides/enforcement.md#locked-checks).
+    see [enforcement.md § Locked checks](https://github.com/skyarkitekten/neo/blob/main/docs/contribute/guides/enforcement.md#locked-checks).
 
 ## Install
 

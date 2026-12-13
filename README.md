@@ -31,23 +31,22 @@ holds manifests, docs, and dev-time-only tooling.
   under `plugins/`).
 - `scripts/validate-plugins.py` — CI check that every plugin's Copilot manifest, hooks, and
   `agents:` allowlists are valid.
-- `docs/` — the design record and manual. Two doors: user docs at the top level
-  (`getting-started.md`, `guides/`), contributor docs under `docs/contributing/`. See
-  `docs/README.md`. Not shipped.
+- `docs/` — the design record and manual. Two sections: how to use (`docs/use/`) and how to
+  contribute (`docs/contribute/`). See `docs/README.md`. Not shipped.
 
 ## Start
 
-New here? Start at [`docs/getting-started.md`](docs/getting-started.md). To produce a PRD, invoke
+New here? Start at [`docs/use/getting-started.md`](docs/use/getting-started.md). To produce a PRD, invoke
 the **product.engineer** with a problem or opportunity. To run the specification loop end to end,
 invoke the **business-engineer** with a PRD; to run the coding crew on a single task, invoke the
 **technical-engineer** with an issue/story reference. See
-[`docs/guides/using-neo.md`](docs/guides/using-neo.md) for the workflow and
+[`docs/use/guides/using-neo.md`](docs/use/guides/using-neo.md) for the workflow and
 `docs/concepts/process-flow.md` for the loop boundaries.
 
 ## Install as a plugin
 
 The plugins are packaged for GitHub Copilot CLI. See
-[`docs/contributing/reference/plugin-contract.md`](docs/contributing/reference/plugin-contract.md) for the normative contract — folder
+[`docs/contribute/reference/plugin-contract.md`](docs/contribute/reference/plugin-contract.md) for the normative contract — folder
 shape, required manifest fields, and `neo-` naming. Copilot reads
 `.github/plugin/marketplace.json` → each plugin under `plugins/` → agents
 from `agents/` (`*.agent.md`), skills from `skills/`, hooks from

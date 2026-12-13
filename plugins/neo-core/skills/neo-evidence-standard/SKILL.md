@@ -73,7 +73,7 @@ orchestrator's input, and an input became a synthesized "finding".
 
 Retrieval requires the `execute` tool. **In Copilot CLI the `web` and `search` tool aliases are
 silently ignored** — declaring them grants nothing (see
-`docs/contributing/guides/agent-authoring-reference.md`). Shell is the working path.
+`docs/contribute/guides/agent-authoring-reference.md`). Shell is the working path.
 
 Verified on Windows/PowerShell on 2026-08-27 — re-verify rather than trusting this list, since
 availability changes and the shell differs per platform:

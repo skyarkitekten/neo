@@ -57,12 +57,12 @@ observability logging, and the same **unregistered, opt-in** guardrail scripts, 
 `neo-core` — via this plugin's own `hooks/scripts/log-event.{sh,ps1}` and
 `hooks/scripts/enforce-guardrails.{sh,ps1}`, which are byte-identical copies of `neo-core`'s
 (duplicated, not shared — plugins cannot reference files outside their own directory; see
-[`plugin-contract.md`](https://github.com/skyarkitekten/neo/blob/main/docs/contributing/reference/plugin-contract.md#1-plugin-folder-shape)).
+[`plugin-contract.md`](https://github.com/skyarkitekten/neo/blob/main/docs/contribute/reference/plugin-contract.md#1-plugin-folder-shape)).
 Because they are copies they can drift, and have: keep all four in step when you change one.
 
 ## Why a new plugin and not a `neo-core` addition
 
-`docs/contributing/reference/stack-plugin-contract.md` treats a domain wanting its own agent
+`docs/contribute/reference/stack-plugin-contract.md` treats a domain wanting its own agent
 as a signal to check first, not a routine extension. Answer recorded here: the Product loop
 is a distinct phase that runs *before* the Specification loop begins — it does not fit the
 process/technology/project tiers `neo-core` already owns, and it does not replace or absorb

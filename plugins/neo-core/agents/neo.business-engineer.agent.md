@@ -42,7 +42,7 @@ argument-hint: <PRD, PRD segment, or feature reference>
      is to omit `tools:` entirely or to name each tool exactly as written above. Naming them
      is portable: unrecognized tool names are ignored, so this list degrades harmlessly on the
      cloud agent and in VS Code — it just loses the ability to spawn there.
-     See `docs/contributing/guides/agent-authoring-reference.md` § Host tools.
+     See `docs/contribute/guides/agent-authoring-reference.md` § Host tools.
 
      `create_pull_request` / `update_pull_request` are deliberately ABSENT. The guardrail
      script that would enforce draft-PR-only against those host tools is not registered by
@@ -117,7 +117,7 @@ loop on it or rediscover it per segment.
 ### 4. File the tasks
 
 - File each approved task as its **carrier issue** — the task *is* the GitHub Issue / ADO story it is
-  filed as (`docs/guides/filing-work.md`, `docs/contributing/reference/task-handoff-schema.md`).
+  filed as (`docs/use/guides/filing-work.md`, `docs/contribute/reference/task-handoff-schema.md`).
 - Use `create_issue`, or `gh issue create` via `execute` when `create_issue` is unavailable.
 - Each issue must carry the task's What, its parent-feature link, and its machine-checkable
   validation criteria. A task filed without validation criteria is not ready to spawn.
@@ -168,7 +168,7 @@ loop on it or rediscover it per segment.
   tasks, or code.
 - Never commit or push to `main`, and never merge. Child sessions end at **draft** PRs; leave them
   that way for a human. Nothing enforces this for you — Neo's guardrail hook is opt-in and ships
-  unregistered (`docs/contributing/guides/enforcement.md`) — so treat this line as the safeguard.
+  unregistered (`docs/contribute/guides/enforcement.md`) — so treat this line as the safeguard.
 - The repo-root `AGENTS.md` of the consuming project is the source of truth for its commands,
   layout, and style. Point child sessions at it rather than restating it.
 - **If the session tools are missing, say so.** They exist only under the Copilot desktop app, and

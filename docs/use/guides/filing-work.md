@@ -2,10 +2,10 @@
 
 The one page both operators and integrators touch: **what a well-formed unit of work looks like**
 before it enters the pipeline. It's the user-facing companion to the normative
-[task-handoff schema](../contributing/reference/task-handoff-schema.md) — read that when you need the
+[task-handoff schema](../../contribute/reference/task-handoff-schema.md) — read that when you need the
 exact fields; read this when you need to know *how to hand work in*.
 
-Terms in **bold** are in the [glossary](../glossary.md).
+Terms in **bold** are in the [glossary](../../glossary.md).
 
 ## Two units, two bars
 
@@ -43,15 +43,15 @@ Issue or Azure DevOps story** it lives in, not a separate document. A well-forme
   the change genuinely is one layer).
 
 The **Neo Task Planner** produces these with you; the exact field list and on-harness serialization
-are owned by the [task-handoff schema](../contributing/reference/task-handoff-schema.md).
+are owned by the [task-handoff schema](../../contribute/reference/task-handoff-schema.md).
 
 ## Why the bar is where it is
 
 Validation criteria are authored **at task creation**, not bolted on later, because the whole point
 of shrinking the spec to task grain is that a task-sized spec is one a machine can validate. A task
 you can't express a pass/fail check for is too big or too vague — split it or sharpen it. The
-rationale is in [architecture.md](../concepts/architecture.md); the loop boundary this handoff
-crosses is [process-flow.md § Boundary 1](../concepts/process-flow.md).
+rationale is in [architecture.md](../../concepts/architecture.md); the loop boundary this handoff
+crosses is [process-flow.md § Boundary 1](../../concepts/process-flow.md).
 
 ## Common mistakes
 

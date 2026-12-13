@@ -83,7 +83,7 @@ Engineer — parallel where tasks are independent, `base_branch`-chained where o
 another. That changes *who does the carrying*, not who owns the gate. The orchestrator sequences
 and spawns; the human still signs the feature and approves the set. (Session spawning is a
 Copilot desktop-app capability — see
-[`agent-authoring-reference.md` § Host tools](../contributing/guides/agent-authoring-reference.md).)
+[`agent-authoring-reference.md` § Host tools](../contribute/guides/agent-authoring-reference.md).)
 
 **On rejection.** A task that fails the gate does not get patched in the coding loop. A gap
 in the task goes back to the `task-planner`; a gap in the *feature* goes back to the BE and
@@ -94,7 +94,7 @@ already binding in `neo.task-planner.agent.md` and `neo-code-writer.md`.
 Azure DevOps story." The spec loop emits a **Task**. These need to be the same object: a Neo
 Task should *be* the issue/story it is filed as, so the orchestrator's input contract and the
 task-planner's output contract describe one artifact rather than two. **Resolved** — this is
-now the carrier rule fixed in [`task-handoff-schema.md`](../contributing/reference/task-handoff-schema.md) § 1.
+now the carrier rule fixed in [`task-handoff-schema.md`](../contribute/reference/task-handoff-schema.md) § 1.
 
 ---
 
@@ -103,7 +103,7 @@ now the carrier rule fixed in [`task-handoff-schema.md`](../contributing/referen
 `[target]`. The verifier side is previewed by the standalone `neo-verification` plugin (0.2):
 a human can run **Neo Verification Loop** against a draft PR today, but nothing in the Coding loop
 hands work to it or gates on its result yet. See
-[verification-loop.md](../contributing/design/verification-loop.md) § Rollout.
+[verification-loop.md](../contribute/design/verification-loop.md) § Rollout.
 
 **What crosses.** One **draft pull request** implementing one task, with its validation
 criteria green.

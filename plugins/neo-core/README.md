@@ -29,7 +29,7 @@ agents for GitHub Copilot CLI that drives a spec from concept to a draft PR.
     (blocks commit/push to `main`, draft-PR-only). Shipped **unregistered**: it is a
     fail-closed `preToolUse` hook, so any failure to launch denies every tool call, and the
     policy is the consuming repo's to choose. See
-    [enforcement.md](https://github.com/skyarkitekten/neo/blob/main/docs/contributing/guides/enforcement.md)
+    [enforcement.md](https://github.com/skyarkitekten/neo/blob/main/docs/contribute/guides/enforcement.md)
     to opt in.
 - **Tooling**: `scripts/analyze_agent_logs.py` — per-agent and per-run stats from the event log.
 
@@ -51,11 +51,11 @@ Invoke the **business-engineer** with a PRD to run the Specification loop end to
 **technical-engineer** with an issue/story reference to drive a single task to a draft PR. See the
 repo docs for detail:
 
-- `docs/getting-started.md` — what Neo is and the quickest path in.
-- `docs/guides/using-neo.md` — driving the crew through the Specification loop.
+- `docs/use/getting-started.md` — what Neo is and the quickest path in.
+- `docs/use/guides/using-neo.md` — driving the crew through the Specification loop.
 - `docs/concepts/process-flow.md` — the workflow and integration modes.
-- `docs/contributing/guides/observability.md` — the logging/tuning setup.
-- `docs/contributing/reference/plugin-contract.md` — the normative folder shape, manifest fields, and naming.
+- `docs/contribute/guides/observability.md` — the logging/tuning setup.
+- `docs/contribute/reference/plugin-contract.md` — the normative folder shape, manifest fields, and naming.
 
 > Copilot is the canonical, sole harness (issue #34). A Claude Code mirror may be regenerated
 > from the Copilot source later if there is demand.

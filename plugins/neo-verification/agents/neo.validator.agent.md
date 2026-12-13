@@ -9,7 +9,7 @@ argument-hint: <task issue URL/ID> [base-sha] [head-sha] [lock-sha]
 ---
 
 <!-- Ships in neo-verification and is delegated to only by Neo Verification Loop. Not yet wired
-     into Neo Technical Engineer; see docs/contributing/design/verification-loop.md § Rollout for
+     into Neo Technical Engineer; see docs/contribute/design/verification-loop.md § Rollout for
      what has to change upstream before it can gate Boundary 2. Model choice is deliberate: Neo Code Writer builds on Sonnet,
      and the validator runs on a different, stronger model (Opus, then a different family) so it
      doesn't share the builder's blind spots. Keep the two lists from converging.

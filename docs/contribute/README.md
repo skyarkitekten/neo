@@ -2,7 +2,7 @@
 
 You're here to **change Neo itself** — author or edit agents, skills, hooks, or the plugin
 contracts. If you instead want to *use* Neo in your own repo, go back up to
-[getting-started.md](../getting-started.md).
+[getting-started.md](../use/getting-started.md).
 
 Before anything else, read the **shared core** (same for users and contributors):
 
@@ -31,7 +31,7 @@ says who owns what.
   the three tiers, loop plugins, the late-binding rule, stack-skill discovery.
 - [reference/task-handoff-schema.md](./reference/task-handoff-schema.md) — the **Task** artifact that
   crosses Boundary 1: its carrier, fields, and serialization. (User-facing recipe:
-  [../guides/filing-work.md](../guides/filing-work.md).)
+  [../guides/filing-work.md](../use/guides/filing-work.md).)
 - [reference/hook-contract.md](./reference/hook-contract.md) — the normative shape of plugin hooks:
   manifest schema, the per-shell `${PLUGIN_ROOT}` rule, and the script contract.
 
