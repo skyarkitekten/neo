@@ -34,7 +34,7 @@ Run `gh issue list --state open` for the live backlog. Current shape:
   `preToolUse` enforcement half (block-on-`main`, draft-PR-only) shipped in #42 / PR #44 and
   was **withdrawn from the shipped manifests** in #95: the scripts remain in-tree but are
   no longer registered, because a fail-closed hook that can't launch denies every tool call,
-  and the policy belongs to the consuming repo. See `docs/contributing/guides/enforcement.md`.
+  and the policy belongs to the consuming repo. See `docs/contribute/guides/enforcement.md`.
   #75 tracks duplicate hook registration now that two plugins each ship the same events.
 - **Docs tooling** — #76 add undocumented-plugin and Neo-stylization checks to the Docs
   Consistency Audit; blocked on gh-aw v0.83.1 to recompile the workflow lock file.
@@ -52,7 +52,7 @@ Run `gh issue list --state open` for the live backlog. Current shape:
   instrumentation / window / falsifier), but `SKILL.md` still treats KPIs as optional and
   says nothing about instrumentation-in-scope or the captive-population rule. Fold it in.
   This is the back-door slice of **G2** in
-  `docs/contributing/design/framework-gap-analysis.md`; that doc also flags the untracked front-door
+  `docs/contribute/design/framework-gap-analysis.md`; that doc also flags the untracked front-door
   question (should Boundary 1 carry a testability gate?) plus gaps G1, G3–G5.
 - **master-control model names unverified.** `neo.master-control.agent.md` recommends
   specific models ("per the Copilot learning hub") that were never confirmed. Verify
@@ -68,17 +68,17 @@ These aren't issues because their home is the owning doc; listed here so they're
 - Testing modeled two ways + Diagram 2 sub-box mislabel → `docs/concepts/process-flow.md`
   § "Drift to reconcile" and the drawing-bug note near the end.
 - Consumer `AGENTS.md` as a hard prerequisite + where the integration mode is declared →
-  `docs/contributing/reference/stack-plugin-contract.md` (project tier) and its "Who authors the consuming repo's `AGENTS.md`?"
+  `docs/contribute/reference/stack-plugin-contract.md` (project tier) and its "Who authors the consuming repo's `AGENTS.md`?"
   open question.
 - KPI falsifiability gate (design) → `docs/concepts/process-flow.md` § "Falsifiability is a gate…".
 - Framework gap analysis (OODA–PDCA baseline; gaps G1–G5 vs the backlog; strategic-reopen,
-  front-door-gate, and single-BE open questions) → `docs/contributing/design/framework-gap-analysis.md`.
+  front-door-gate, and single-BE open questions) → `docs/contribute/design/framework-gap-analysis.md`.
 - Loop plugins as a packaging axis on the Process tier (`neo-core` is the baseline; a loop
   plugin ships per optional loop; opt-in install) →
-  `docs/contributing/reference/stack-plugin-contract.md` § "Loop plugins".
+  `docs/contribute/reference/stack-plugin-contract.md` § "Loop plugins".
 - Manual open items (pin skill names, trim `jq` field paths, confirm hook schema) → folded into the
-  user docs (`docs/getting-started.md`, `docs/guides/using-neo.md`); the old
-  `docs/guides/neo-user-manual-outline.md` stub was retired in the IA restructure.
+  user docs (`docs/use/getting-started.md`, `docs/use/guides/using-neo.md`); the old
+  `docs/use/guides/neo-user-manual-outline.md` stub was retired in the IA restructure.
 
 ## Housekeeping
 

@@ -378,7 +378,7 @@ Planner, file carrier issues, spawn one child session per task, steer them to dr
 - **FACT** — "**Both gates are human.** … Recommend, summarize, argue your case — then stop and
   wait." `:141-142`
 - **FACT** — "the orchestrator drafts, sequences, and spawns, but **you sign the feature and you
-  approve the task set**. It cannot sign for you." `docs/guides/using-neo.md:61-63`
+  approve the task set**. It cannot sign for you." `docs/use/guides/using-neo.md:61-63`
 
 **INFERENCE — the agent relieves attention, not capability, and that is the intent.** The sequencing,
 filing, spawning, and collecting work is absorbed. The judgment at the five gates is explicitly
@@ -403,7 +403,7 @@ a weakened gate.
 
 ### 9.2 The handbook gap is partly closed — and it closed exactly as predicted
 
-**FACT** — `docs/guides/using-neo.md` now exists, addressed "For the **operator** — usually the
+**FACT** — `docs/use/guides/using-neo.md` now exists, addressed "For the **operator** — usually the
 **Business Engineer**" (`:3-4`), alongside `installing-neo.md` and `filing-work.md`.
 
 The stock-and-flow map called the handbook the inflow to the capacity to convene judgment, and argued
@@ -423,7 +423,7 @@ make existing people faster at operating the tools?
 ### 9.3 Enforcement is opt-in — silent degradation confirmed, and worse than modeled
 
 **FACT** — "Nothing enforces this for you — Neo's guardrail hook is opt-in and ships unregistered
-(`docs/contributing/guides/enforcement.md`) — so treat this line as the safeguard."
+(`docs/contribute/guides/enforcement.md`) — so treat this line as the safeguard."
 `plugins/neo-core/agents/neo.business-engineer.agent.md:151-153`
 
 Silent harness degradation was modeled as *components that stopped working without erroring*.
@@ -562,7 +562,7 @@ both fluencies"; it is "give a pairing a dependable way to decide."
 **FACT** — the repo's own gap analysis records **G5 — single-human vs team-with-veto entry gate**,
 scoring it "**Untracked (likely by-design)**" and noting: "The entry gate is a single human (BE).
 Robust against committee-softening, but is the single point of failure principle 7 flags."
-`docs/contributing/design/framework-gap-analysis.md:110`, with the narrative at `:152-155` (as of `main` before #113).
+`docs/contribute/design/framework-gap-analysis.md:110`, with the narrative at `:152-155` (as of `main` before #113).
 
 G5 was written against the same single-human reading this section corrects. The design intent stated
 in §11.1 answers it: judgment at these gates is **team-held by design**. Two consequences:

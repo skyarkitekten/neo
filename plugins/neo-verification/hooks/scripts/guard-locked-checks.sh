@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # guard-locked-checks.sh <event-name>
 # A Copilot CLI `preToolUse` hook that keeps a builder from editing pre-registered checks.
-# DRAFT, OPT-IN, NOT REGISTERED in hooks/hooks.json. See docs/contributing/guides/enforcement.md
-# § Locked checks and docs/contributing/design/verification-loop.md.
+# DRAFT, OPT-IN, NOT REGISTERED in hooks/hooks.json. See docs/contribute/guides/enforcement.md
+# § Locked checks and docs/contribute/design/verification-loop.md.
 #
 # The lock: once the check units for a task are committed, the orchestrator writes a marker
 # to the worktree's git dir (never the working tree, so it is never committed):

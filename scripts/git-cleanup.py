@@ -6,7 +6,7 @@
 """Report (and optionally remove) dead local git branches and worktrees.
 
 EXPERIMENTAL — dev-time only, not ready for distribution. Do not ship in a plugin.
-Docs: docs/contributing/guides/git-cleanup.md
+Docs: docs/contribute/guides/git-cleanup.md
 
 Dry run by default. Standard library only, so it runs anywhere Python 3.9+ and git do:
 

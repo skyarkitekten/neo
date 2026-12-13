@@ -4,8 +4,8 @@ Neo is a **concept-to-spec-to-PR multi-agent coding system** for GitHub Copilot 
 business intent; a crew of agents turns that intent into a machine-checkable **spec** and drives it
 toward a draft pull request — with a human in the loop at every gate that matters.
 
-New to the vocabulary? Read the [glossary](./glossary.md) first, then
-[concepts/architecture.md](./concepts/architecture.md) for the one idea everything rests on
+New to the vocabulary? Read the [glossary](../glossary.md) first, then
+[concepts/architecture.md](../concepts/architecture.md) for the one idea everything rests on
 (**task = spec**). This page is the on-ramp; the two guides below are where the work happens.
 
 > **Status key:** `[live]` — built and usable today · `[target]` — part of the end-state design,
@@ -14,7 +14,7 @@ New to the vocabulary? Read the [glossary](./glossary.md) first, then
 
 ## What's live vs. target
 
-Neo is designed as four loops (see [architecture.md](./concepts/architecture.md)). The first two
+Neo is designed as four loops (see [architecture.md](../concepts/architecture.md)). The first two
 are built:
 
 | Loop | What it does | Status |
@@ -39,7 +39,7 @@ not a claim about what runs end-to-end yet. The `code-writer`, `code-reviewer`, 
 - **Humans verify features; machines validate tasks.** Proof is authored when the unit is defined,
   never retrofitted.
 
-That's the whole bet. [architecture.md](./concepts/architecture.md) explains why a task-sized spec
+That's the whole bet. [architecture.md](../concepts/architecture.md) explains why a task-sized spec
 is the thing you can actually automate.
 
 ## Pick your path
@@ -50,7 +50,7 @@ is the thing you can actually automate.
   then work the Specification loop with the BE.
 - **I want to hand in a piece of work.** → [guides/filing-work.md](./guides/filing-work.md) — what a
   well-formed Feature and Task look like.
-- **I want to change Neo itself.** → [contributing/README.md](./contributing/README.md) — contracts,
+- **I want to change Neo itself.** → [contributing/README.md](../contribute/README.md) — contracts,
   authoring, hooks.
 
 ## Install (quickest path)

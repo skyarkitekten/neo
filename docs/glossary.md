@@ -66,7 +66,7 @@ person, "Neo Business Engineer" is always software.
 
 > **Verify features, validate tasks. Humans verify, machines validate.**
 
-**Evidence manifest** `[live]` — The per-task record of validation: each criterion's checks, their results at base and head, an integrity audit, and the validator's findings. It sits in the draft PR. Defined by the `neo-evidence-manifest` skill (`neo-verification`); gating Boundary 2 on it is still `[target]` — see [verification-loop.md](./contributing/design/verification-loop.md).
+**Evidence manifest** `[live]` — The per-task record of validation: each criterion's checks, their results at base and head, an integrity audit, and the validator's findings. It sits in the draft PR. Defined by the `neo-evidence-manifest` skill (`neo-verification`); gating Boundary 2 on it is still `[target]` — see [verification-loop.md](./contribute/design/verification-loop.md).
 
 **Lock** `[target]` — The commit that registers a task's checks before any feature code is written. After the lock, the builder must make those checks pass and may not change them without a human-approved **lock amendment**.
 
@@ -88,7 +88,7 @@ person, "Neo Business Engineer" is always software.
 
 **neo-task-authoring** `[live]` — The skill defining what a clean task is: fields, validation-criteria format, one-PR sizing rule.
 
-**Task handoff schema** `[live]` — The normative definition of the **Task** artifact that crosses Boundary 1 (Specification → Coding): its carrier (a Task *is* the GitHub Issue / Azure DevOps story it is filed as), fields, and on-harness format. See [`task-handoff-schema.md`](./contributing/reference/task-handoff-schema.md).
+**Task handoff schema** `[live]` — The normative definition of the **Task** artifact that crosses Boundary 1 (Specification → Coding): its carrier (a Task *is* the GitHub Issue / Azure DevOps story it is filed as), fields, and on-harness format. See [`task-handoff-schema.md`](./contribute/reference/task-handoff-schema.md).
 
 **Task Planner** `[live]` — The agent (`task-planner`) that runs interactive Feature→Task decomposition with the Business Engineer. Named for what it produces (tasks), matching **Implementation Planner**.
 

@@ -26,9 +26,9 @@ rather than restating it:
 
 | Question | Owning doc |
 | --- | --- |
-| Where does the file go? What is it named? Shipped or dev-time? | `docs/contributing/reference/plugin-contract.md` |
-| Which frontmatter fields exist? Which surface honors them? Which model? | `docs/contributing/guides/agent-authoring-reference.md` |
-| Hook manifest shape, `PLUGIN_ROOT` per shell, script contract | `docs/contributing/reference/hook-contract.md` |
+| Where does the file go? What is it named? Shipped or dev-time? | `docs/contribute/reference/plugin-contract.md` |
+| Which frontmatter fields exist? Which surface honors them? Which model? | `docs/contribute/guides/agent-authoring-reference.md` |
+| Hook manifest shape, `PLUGIN_ROOT` per shell, script contract | `docs/contribute/reference/hook-contract.md` |
 
 If one of those docs is wrong or silent, fix the doc — never work around it by duplicating the
 rule into an agent file.
@@ -62,7 +62,7 @@ If a skill exists for the artifact or technology you're authoring against, load 
 
 ## Authoring: AGENTS.md
 
-Repo-root README for agents: solution layout, setup, build/test/lint commands, code style, conventions, guardrails. Generic and project-wide. Format, precedence, and monorepo nesting: `docs/contributing/guides/agent-authoring-reference.md` § 3.
+Repo-root README for agents: solution layout, setup, build/test/lint commands, code style, conventions, guardrails. Generic and project-wide. Format, precedence, and monorepo nesting: `docs/contribute/guides/agent-authoring-reference.md` § 3.
 
 The rule that matters while writing one: **agents will run the commands you list** and try to fix failures before finishing. Every command must be exact and runnable on the target machine — verify it, don't transcribe it hopefully.
 
@@ -72,7 +72,7 @@ The rule that matters while writing one: **agents will run the commands you list
 
 ## Authoring: `*.agent.md` custom agents
 
-YAML frontmatter + markdown body (the agent's system prompt). Keep the body under the ~30k-char limit. The field list, per-surface portability, and the model-selection table live in `docs/contributing/guides/agent-authoring-reference.md` § 1 — consult it, don't reproduce it. Naming (`neo.<role>.agent.md`) is fixed by the plugin contract § 4.
+YAML frontmatter + markdown body (the agent's system prompt). Keep the body under the ~30k-char limit. The field list, per-surface portability, and the model-selection table live in `docs/contribute/guides/agent-authoring-reference.md` § 1 — consult it, don't reproduce it. Naming (`neo.<role>.agent.md`) is fixed by the plugin contract § 4.
 
 Two rules the docs state and `scripts/validate-plugins.py` enforces, so getting them wrong fails CI:
 
@@ -116,7 +116,7 @@ Standing rules the agent always follows — _how to behave_, not _how to build t
 
 ## Authoring: hooks
 
-Shell commands that fire deterministically on lifecycle events — for _guaranteeing_ behavior a prompt only _requests_ (auto-format, block protected paths, run tests, log events). `docs/contributing/reference/hook-contract.md` is normative for the manifest schema, the allowed event names, and the script contract; read it before touching a `hooks.json` or anything under a plugin's `hooks/scripts/`. The shipped plugin manifests wire **only** fail-open logging (`docs/contributing/guides/observability.md`); the fail-closed enforcement scripts ship unregistered, for a consuming repo to opt into (`docs/contributing/guides/enforcement.md`).
+Shell commands that fire deterministically on lifecycle events — for _guaranteeing_ behavior a prompt only _requests_ (auto-format, block protected paths, run tests, log events). `docs/contribute/reference/hook-contract.md` is normative for the manifest schema, the allowed event names, and the script contract; read it before touching a `hooks.json` or anything under a plugin's `hooks/scripts/`. The shipped plugin manifests wire **only** fail-open logging (`docs/contribute/guides/observability.md`); the fail-closed enforcement scripts ship unregistered, for a consuming repo to opt into (`docs/contribute/guides/enforcement.md`).
 
 **Every hook is a pair.** A single event block declares both a `bash` and a `powershell` command, and every `.sh` script has a `.ps1` sibling. Authoring only the bash half ships a hook that is dead on Windows.
 

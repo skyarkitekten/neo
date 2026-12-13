@@ -64,7 +64,7 @@ The shipped agents:
 
 ## Naming
 
-All normative in `docs/contributing/reference/plugin-contract.md` — don't restate it, conform to it.
+All normative in `docs/contribute/reference/plugin-contract.md` — don't restate it, conform to it.
 
 - Copilot agents: `neo.<role>.agent.md` (e.g. `neo.code-writer.agent.md`), or
   `neo.<domain>.<role>.agent.md` in a plugin that groups by discipline (e.g. `neo.design.ux.agent.md`).
@@ -151,7 +151,7 @@ copilot plugin marketplace remove neo
 ## Guardrails
 
 - **Never commit or push to `main`.** All work happens on a feature branch. Neo ships an
-  opt-in `preToolUse` hook that enforces this (`docs/contributing/guides/enforcement.md`), but
+  opt-in `preToolUse` hook that enforces this (`docs/contribute/guides/enforcement.md`), but
   it is deliberately **not registered** — do not rely on it, and do not rely on this line
   alone. Server-side branch protection is the authoritative control.
 - Don't edit generated logs (`.agent-logs/`, `*.jsonl`).
@@ -166,7 +166,7 @@ copilot plugin marketplace remove neo
   received only `view` and filled the gap with recalled training data wearing invented citations. Keep
   the portable aliases for cloud/VS Code parity, but any prompt that says "search" or "fetch" needs
   `execute` behind it. `scripts/validate-plugins.py` enforces this; the full table is in
-  `docs/contributing/guides/agent-authoring-reference.md`.
+  `docs/contribute/guides/agent-authoring-reference.md`.
 - **No alias reaches a host tool — name it exactly or omit `tools:`.** Session spawning
   (`create_session`, `fork_session`, `open_pr_session`, …), `create_issue`, `create_pull_request`,
   canvases, and widgets are registered by the Copilot **desktop app**, not the CLI, so the alias
@@ -201,7 +201,7 @@ copilot plugin marketplace remove neo
   on macOS (both issue #95). Three rules follow, all
   enforced by `scripts/validate-plugins.py`: a shipped plugin registers **no** fail-closed event
   (the guardrail scripts stay in-tree and consuming repos opt in — see
-  `docs/contributing/guides/enforcement.md`); every hook command still resolves its script into
+  `docs/contribute/guides/enforcement.md`); every hook command still resolves its script into
   `$s` and `exit 0`s when it's absent; and every command launches the script through an **explicit
   interpreter** — `pwsh -NoProfile -ExecutionPolicy Bypass -File "$s"` and `bash "$s"`, never
   `& $s` or a bare `"$s"`, so no ambient host state decides whether the file is runnable. If you
@@ -212,7 +212,7 @@ copilot plugin marketplace remove neo
   `Unknown agent_type`, and `agents:` isn't enforced. An orchestrator that names only display names
   delegates intermittently, depending on whether the model guesses the ID. Orchestrators name the ID,
   resolve availability once per session, and use a fixed, disclosed fallback. See
-  `docs/contributing/guides/agent-authoring-reference.md` § How delegation targets resolve.
+  `docs/contribute/guides/agent-authoring-reference.md` § How delegation targets resolve.
 - **Evidence discipline is a shipped contract**, not a style preference — the `neo-evidence-standard`
   skill (duplicated into both plugins) owns the retrieval-or-silence rule and the
   `FACT` / `INFERENCE` / `RECALL — UNVERIFIED` labels. Agents that gather or consume evidence must load it.
@@ -220,12 +220,12 @@ copilot plugin marketplace remove neo
   owns the rule that documents and chat replies name things instead of numbering them, and lists the few codes
   that stay. Agents that write for people must load it. Keep the copies identical.
 
-- `docs/README.md` is a two-door hub: **user** docs (`getting-started.md`, `guides/`) sit at the
-  `docs/` top level; **contributor** docs live under `docs/contributing/` (`reference/`, `guides/`,
-  `design/`). `glossary.md` + `concepts/` are the shared core both doors point at.
-- `docs/contributing/reference/plugin-contract.md` is the **normative** contract — folder shape, manifest
+- `docs/README.md` is the hub with two sections: **how to use** (`docs/use/`: `getting-started.md`,
+  `guides/`) and **how to contribute** (`docs/contribute/`: `reference/`, `guides/`, `design/`).
+  `glossary.md` + `concepts/` are the shared core both sections point at.
+- `docs/contribute/reference/plugin-contract.md` is the **normative** contract — folder shape, manifest
   fields, naming. When in doubt, it wins.
-- `docs/glossary.md` owns the vocabulary; `docs/contributing/reference/stack-plugin-contract.md` owns the
+- `docs/glossary.md` owns the vocabulary; `docs/contribute/reference/stack-plugin-contract.md` owns the
   core/stack split; `docs/concepts/process-flow.md` owns the workflow and integration modes.
 - Don't restate rules across files — point to the owning doc.
 - **Repo-root agent trees are dev-time; `plugins/*/` is shipped.** `master-control` lives at

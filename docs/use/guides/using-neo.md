@@ -3,7 +3,7 @@
 For the **operator** — usually the **Business Engineer (BE)** — driving the crew through the
 Specification loop. Assumes Neo is already installed (see
 [installing-neo.md](./installing-neo.md)). Terms in **bold** are in the
-[glossary](../glossary.md).
+[glossary](../../glossary.md).
 
 > **Status:** the Product loop (problem → PRD) and the Specification loop (PRD → Feature → Task)
 > are `[live]` and interactive. The Coding
@@ -48,7 +48,7 @@ same question there. The lenses report findings back without sharing their full 
 Product Engineer synthesizes those findings and brings the finished PRD into your workspace.
 
 You decide whether to proceed at synthesis, then **accept the PRD** at the end. That acceptance is
-[Boundary 0](../concepts/process-flow.md#boundary-0--product--specification) — the PRD is the
+[Boundary 0](../../concepts/process-flow.md#boundary-0--product--specification) — the PRD is the
 artifact that crosses it, and it's what you segment in step 1.
 
 For discovery that spans sessions, work on a **parent feature branch** owned by the Product Engineer.
@@ -133,7 +133,7 @@ Neo puts the human where judgment is irreplaceable and lets machines handle the 
   planner is unsure.
 - **Verify features yourself.** Verification is human judgment against the business contract;
   validation (tests + agents) is the machine's job against the spec. See
-  [architecture.md § The core rule](../concepts/architecture.md#the-core-rule).
+  [architecture.md § The core rule](../../concepts/architecture.md#the-core-rule).
 
 ## What "well-formed work" looks like
 
@@ -144,5 +144,5 @@ origin, one-PR sizing, machine-checkable validation criteria. That's its own pag
 ## Tuning the crew
 
 If runs feel off, log them and read the per-agent stats to fix the weakest prompt — see
-[../contributing/guides/observability.md](../contributing/guides/observability.md). That's a
+[../contributing/guides/observability.md](../../contribute/guides/observability.md). That's a
 contributor-flavored task, but operators running many features find it worth it.

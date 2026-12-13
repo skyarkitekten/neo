@@ -67,7 +67,7 @@ PLUGINS_DIR = REPO_ROOT / "plugins"
 # Two tiers of confidence here, deliberately kept apart. PROBED entries were observed
 # live against Copilot CLI v1.0.80 by enumerating the runtime tool grant of five
 # shipped agents. INFERRED entries are the documented compatible spellings of a probed
-# alias (see docs/contributing/guides/agent-authoring-reference.md); they are believed
+# alias (see docs/contribute/guides/agent-authoring-reference.md); they are believed
 # to behave the same but were never actually exercised. Re-probe on a CLI upgrade, and
 # promote inferred -> probed only with fresh evidence.
 
@@ -284,7 +284,7 @@ HOOK_ENTRY_KEYS = HOOK_COMMAND_KEYS | {"type", "cwd", "env", "timeout", "timeout
 # the script that reads it is the thing that didn't run. Neo's guardrails are also a
 # consuming team's policy call, not a plugin's to impose; server-side branch protection is
 # the real control. The scripts stay in-tree and teams opt in — see
-# docs/contributing/guides/enforcement.md (issue #95).
+# docs/contribute/guides/enforcement.md (issue #95).
 HOOK_FAIL_CLOSED_EVENTS = {"preToolUse"}
 # ${PLUGIN_ROOT} (and ${...} generally) is PowerShell's own variable syntax and
 # expands to an empty string; the env var must be read as $env:PLUGIN_ROOT.
@@ -390,7 +390,7 @@ def check_hooks_manifest(path: Path) -> None:
                 f"event '{event}' is fail-closed and must not be registered by a shipped "
                 f"plugin — a hook failure there denies every tool call, including read-only "
                 f"ones, and bricks the session. Ship the script and let teams opt in "
-                f"instead; see docs/contributing/guides/enforcement.md"
+                f"instead; see docs/contribute/guides/enforcement.md"
             )
         if not isinstance(entries, list) or not entries:
             err(f"event '{event}' must map to a non-empty array")

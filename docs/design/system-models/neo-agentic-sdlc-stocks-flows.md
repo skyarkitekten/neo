@@ -267,7 +267,7 @@ Neo presupposes the platform it would be asked to build.
 | An adopter can learn to *operate* the loop | Docs describe what Neo *is* and how to *contribute to it* | The operating manual | Worsening as design outpaces documentation |
 
 **FACT** — `docs/README.md` is a two-door hub: user docs at the top level, contributor docs under
-`docs/contributing/` (`AGENTS.md`, Gotchas). **FACT** — `architecture.md` and `process-flow.md`,
+`docs/contribute/` (`AGENTS.md`, Gotchas). **FACT** — `architecture.md` and `process-flow.md`,
 which carry the operating model, sit under `docs/concepts/` — the *shared core* both doors point at,
 not the user door.
 
@@ -394,7 +394,7 @@ human must claim it. Whether any *named role* does remains a `GAP`.
 
 ### 9.2 The handbook gap is partly filled — and the bootstrap played out as described
 
-**FACT** — `docs/guides/using-neo.md` exists, addressed "For the **operator** — usually the
+**FACT** — `docs/use/guides/using-neo.md` exists, addressed "For the **operator** — usually the
 **Business Engineer**" (`:3-4`), with `installing-neo.md` and `filing-work.md` alongside.
 
 §6 argued **L5 cannot self-start** — a reinforcing loop at zero stays at zero, so the manual must be

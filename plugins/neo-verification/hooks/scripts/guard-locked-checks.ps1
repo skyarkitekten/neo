@@ -4,8 +4,8 @@
   The Windows / PowerShell sibling of guard-locked-checks.sh. Keep the two in step.
 
 .NOTES
-  DRAFT, OPT-IN, NOT REGISTERED in hooks/hooks.json. See docs/contributing/guides/enforcement.md
-  § Locked checks and docs/contributing/design/verification-loop.md.
+  DRAFT, OPT-IN, NOT REGISTERED in hooks/hooks.json. See docs/contribute/guides/enforcement.md
+  § Locked checks and docs/contribute/design/verification-loop.md.
 
   Lock marker (in the git dir, never committed):
     $(git rev-parse --git-path neo-check-lock)
